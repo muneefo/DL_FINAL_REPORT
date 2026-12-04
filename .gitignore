@@ -9,3 +9,17 @@ __pycache__/
 .env.*
 *.tmp
 .DS_Store
+
+# Generated TeX build products; keep submitted PDFs and experiment logs.
+reports/final/*.aux
+reports/final/*.bbl
+reports/final/*.blg
+reports/final/*.log
+reports/final/*.out
+reports/final/*.toc
+reports/final/*.fls
+reports/final/*.fdb_latexmk
+reports/final/*.synctex.gz
+reports/final/*.dvi
+.ipynb_checkpoints/
+

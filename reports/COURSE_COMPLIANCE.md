@@ -1,3 +1,5 @@
+> Historical audit/planning snapshot. Some counts, status statements, and proposed jobs below predate the completed final report. See [current submission guide](../docs/SUBMISSION.md) and the [final manuscript](final/final_report.pdf) for the submission state.
+
 # Final submission requirements and current gaps
 
 Source: supplied CISC 867 project.pdf, especially PDF pages 3–8, 50–52 and
@@ -64,3 +66,4 @@ Use the rubric to prioritize reliable independent evaluation and the final
 ablation table, reproducible code and the required presentation/demo. Final
 report source will use refs.bib rather than the earlier self-contained inline
 bibliography. Retain the self-contained updated midterm as a separate artifact.
+

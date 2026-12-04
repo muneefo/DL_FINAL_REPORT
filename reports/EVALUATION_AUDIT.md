@@ -1,3 +1,5 @@
+> Historical audit/planning snapshot. Some counts, status statements, and proposed jobs below predate the completed final report. See [current submission guide](../docs/SUBMISSION.md) and the [final manuscript](final/final_report.pdf) for the submission state.
+
 # Evaluation audit and completion sequence
 
 The legacy code and all saved reproduction results are preserved.
@@ -57,3 +59,4 @@ Final report integration, PDF compilation/visual inspection, editable presentati
 creation/inspection and course-rubric verification follow the completed experiments.
 They are not represented as already finished. The final rubric, deadline and page
 limit have been requested. No publishing or team messages are authorized or queued.
+

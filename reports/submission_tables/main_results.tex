@@ -1,9 +1,11 @@
-\begin{table}[t]\centering\small
-\caption{Independent-test evaluation of saved 85,000-update models. Thresholds and beams are frozen before the 20,000-frame test. PMD intervals are Wilson test-frame intervals, conditional on each fixed model. These are single trained models, not repeated-seed averages.}\label{tab:independent-main}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrr}\toprule Model & $P_{\rm md}$ [95\% CI] & $P_{\rm fa}$ & SER & RMSE (m)\\\midrule
-SL & $0.0865$ [$ 0.0812, 0.0922 $] & 0.0083 & 0.0037 & 2.629 \\
-UL & $0.1402$ [$ 0.1335, 0.1471 $] & 0.0082 & 0.0038 & 4.198 \\
-SSL & $0.0873$ [$ 0.0819, 0.0930 $] & 0.0081 & 0.0037 & 1.788 \\
+\begin{table*}[t]\centering\small
+\caption{Independent test at sensing SNR 15 dB and communication SNR 20 dB. Each receiver uses its validation-selected beam. PMD, PFA, and SER are percentages. PMD intervals are 95\% test-frame Wilson intervals. RMSE uses detected targets.}\label{tab:main-final}
+\begin{tabular}{lrrrrr}\toprule
+Model & PMD & 95\% CI & PFA & SER & RMSE (m)\\\midrule
+Nominal array & 37.83 & [36.89,38.78] & 1.00 & 0.900 & 7.896\\
+Known array & 8.01 & [7.50,8.56] & 0.83 & 0.372 & 2.480\\
+SL archive & 8.65 & [8.12,9.22] & 0.83 & 0.372 & 2.629\\
+UL archive & 14.02 & [13.35,14.71] & 0.82 & 0.382 & 4.198\\
+SSL archive & 8.73 & [8.19,9.30] & 0.81 & 0.373 & 1.788\\
 \bottomrule\end{tabular}
-\end{table}
+\end{table*}
