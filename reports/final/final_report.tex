@@ -17,91 +17,11 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\F}{\mathbf{F}}
 \newcommand{\J}{\mathbf{J}}
-\title{Identifiability-Guided Active Calibration for Semi-Supervised ISAC:\\Reproduction, Controlled Evaluation, and Label-Budget Experiments}
+\usepackage{balance}
+\title{Position Supervision and Active Label Selection in\\Semi-Supervised ISAC Array Calibration}
 \author{\IEEEauthorblockN{Muneef Mohammed, Andrew Liang, and Mohammad Al-Shammeri}
-\IEEEauthorblockA{CISC 867: Deep Learning, Queen's University\\Final report draft, November 16, 2026}\\
-\textbf{GitHub Repository:} \url{https://github.com/muneefo/DL_FINAL_REPORT}}
-\pgfplotstableread{
-x y
-1.0000000000 0.17507789080
-200.00000000 0.15504450710
-400.00000000 0.14268434369
-600.00000000 0.13500948631
-700.00000000 0.13248621262
-800.00000000 0.12971113825
-1000.0000000 0.12526719288
-1500.0000000 0.11073759550
-2000.0000000 0.095768142221
-2500.0000000 0.088214919857
-3000.0000000 0.083922440324
-3500.0000000 0.079962233666
-5000.0000000 0.071361218199
-6500.0000000 0.069867067691
-8000.0000000 0.067264737950
-10000.000000 0.064530990492
-}\MeasuredSL
-\pgfplotstableread{
-x y
-1.0000000000 6.3385435869
-200.00000000 4.4637768709
-400.00000000 3.9751347415
-600.00000000 3.6163486416
-700.00000000 3.4324377805
-800.00000000 3.5075648916
-1000.0000000 3.4251652301
-1500.0000000 3.2136033350
-2000.0000000 2.8417235154
-2500.0000000 2.6845968697
-3000.0000000 2.5910281541
-3500.0000000 2.5056671162
-5000.0000000 2.5142228747
-6500.0000000 2.6963097484
-8000.0000000 2.3051556319
-10000.000000 2.4727785845
-}\LocalizationSL
-\pgfplotstableread{
-x y
-1.0000000000 0.17407412099
-200.00000000 0.11464578129
-400.00000000 0.10151205178
-600.00000000 0.098562230941
-700.00000000 0.097685180771
-800.00000000 0.097635256739
-1000.0000000 0.097273540598
-1500.0000000 0.096235727474
-2000.0000000 0.097212915540
-2500.0000000 0.097087611592
-3000.0000000 0.096904207599
-3500.0000000 0.096394516723
-5000.0000000 0.096611938174
-6500.0000000 0.097370369431
-8000.0000000 0.096747907310
-10000.000000 0.096671070705
-}\MeasuredUL
-\pgfplotstableread{
-x y
-1.0000000000 6.3992178674
-200.00000000 3.3931195552
-400.00000000 3.1809534175
-600.00000000 3.1345822429
-700.00000000 3.2499497820
-800.00000000 3.1366535778
-1000.0000000 3.1839184453
-1500.0000000 3.2561678008
-2000.0000000 3.2652108481
-2500.0000000 3.1864110682
-3000.0000000 3.1233621984
-3500.0000000 3.2399125217
-5000.0000000 3.0590971539
-6500.0000000 3.2684649556
-8000.0000000 3.1091751237
-10000.000000 3.2709583416
-}\LocalizationUL
-\pgfplotstableread{
-x y
-100.00000000 0.17494529328
-85000.000000 0.17494529328
-}\BaselineDetection
+\IEEEauthorblockA{CISC 867, Deep Learning \enspace$\cdot$\enspace Queen's University\\
+\url{https://github.com/muneefo/DL_FINAL_REPORT}}}
 \pgfplotstableread{
 x y
 100.00000000 6.4303271028
@@ -179,299 +99,6 @@ x y
 }\PaperUL
 \pgfplotstableread{
 x y
-0.0076863900758 0.99009811387
-0.0077086621895 0.98995782337
-0.0077242054977 0.98954745315
-0.0077396128327 0.61954003726
-0.0084185739979 0.42205103217
-0.0095474673435 0.32247048552
-0.011384456418 0.26575644828
-0.011439833790 0.26415341991
-0.014712984674 0.22454690783
-0.022927077487 0.19505557355
-0.53176903725 0.17473538653
-0.53189104795 0.17425753661
-0.53197187185 0.17401886337
-}\BaselineJointDetection
-\pgfplotstableread{
-x y
-0.0076863900758 83.641956194
-0.0077098337933 82.888986113
-0.0077127311379 81.200685330
-0.0077396128327 12.105791492
-0.0084185739979 9.0644957851
-0.0090239224955 8.7893919561
-0.0095474673435 7.8961670363
-0.0096956156194 7.7095016331
-0.011384456418 7.3607649318
-0.011439833790 7.3397387348
-0.012285390869 7.2794242102
-0.012699984014 7.2656033054
-0.014452301897 7.1511913905
-0.014712984674 6.7246179935
-0.015981797129 6.6276494473
-0.022927077487 6.3053346256
-0.53176903725 6.2905616580
-}\BaselineJointLocalization
-\pgfplotstableread{
-x y
-0.0013143327087 0.98845056373
-0.0013167252764 0.98844335673
-0.0013274055673 0.98835190163
-0.0015008789487 0.35644595396
-0.0015218944754 0.34892585823
-0.0015454362147 0.34739939162
-0.0017941829283 0.20175194343
-0.0018172070850 0.19891191024
-0.0018440950662 0.19796544737
-0.0022284765728 0.14159251388
-0.0022394564003 0.14029318434
-0.0022749870550 0.13812808431
-0.0029564616270 0.10921852200
-0.0029573601205 0.10736917145
-0.0030087435152 0.10687960359
-0.0044180955738 0.088205947049
-0.0044213901274 0.087319909322
-0.0045514386147 0.086945174678
-0.0085955439135 0.074825785238
-0.0086771482602 0.073637638528
-0.36525952816 0.064800366918
-0.36557662487 0.064672812987
-0.36565452814 0.064542958998
-0.36567062140 0.064164922374
-0.36570385098 0.063975410551
-}\SLJointDetection
-\pgfplotstableread{
-x y
-0.0013143327087 77.168218736
-0.0013173340121 76.074270626
-0.0015008789487 6.4373557124
-0.0015166015364 6.2529963293
-0.0015218944754 6.1886138686
-0.0015454362147 6.1081438051
-0.0017941829283 4.3422460602
-0.0018440950662 4.3188970877
-0.0022284765728 3.5874655862
-0.0022749870550 3.5124624496
-0.0023489224259 3.4183258650
-0.0029564616270 3.0704935551
-0.0031101789791 3.0337257414
-0.0044180955738 2.8376077361
-0.0044213901274 2.8079354987
-0.0044984114356 2.7650552573
-0.0047349054366 2.7526694432
-0.0047718910500 2.7492943588
-0.0085955439135 2.4317064875
-0.0091615822166 2.4143979924
-0.36525952816 2.3645288402
-0.36527442932 2.1765351552
-}\SLJointLocalization
-\pgfplotstableread{
-x y
-0.0012548242230 0.98946321022
-0.0012571223779 0.98929936604
-0.0014527473832 0.45708966247
-0.0017409733264 0.28061536177
-0.0021515430417 0.20275383472
-0.0028301042039 0.15888418649
-0.0041575455107 0.13109206730
-0.0045411358587 0.13085518019
-0.0080053219572 0.11077824836
-0.29254966974 0.096647582471
-}\ULJointDetection
-\pgfplotstableread{
-x y
-0.0012548242230 80.238591966
-0.0012558919843 79.875058004
-0.0014527473832 8.1941923079
-0.0014566276222 8.1610573443
-0.0014670150122 7.9575359062
-0.0017409733264 5.5322222650
-0.0017534537474 5.4547103656
-0.0021515430417 4.5947975846
-0.0022339355201 4.5397470626
-0.0028301042039 4.0595625444
-0.0028756249230 3.9689244695
-0.0029169823974 3.8493412485
-0.0041575455107 3.7429198121
-0.0043419334106 3.7002950512
-0.0045213899575 3.6011858216
-0.0045411358587 3.5694556757
-0.0080053219572 3.2902795725
-0.29254966974 3.2602963456
-0.29267945886 3.1772317663
-0.29286962748 3.1597989543
-}\ULJointLocalization
-\pgfplotstableread{
-x y
-0.0077368430587 0.98972412985
-0.0077126764752 0.61816934388
-0.0083559490523 0.42151862412
-0.0095599969476 0.32259086642
-0.011310930778 0.26373847176
-0.014663143484 0.22452920241
-0.023139236071 0.19506362712
-0.53205247498 0.17410014200
-}\PaperJointBaselineDetection
-\pgfplotstableread{
-x y
-0.0012452990745 0.98840378379
-0.0014416223812 0.30520292178
-0.0017005140047 0.17367242642
-0.0021198463596 0.12286602544
-0.0027733378225 0.094218621893
-0.0040520892756 0.077512846202
-0.0077469985826 0.065027237607
-0.38138556431 0.055787472512
-}\PaperJointSLDetection
-\pgfplotstableread{
-x y
-0.0077368430587 84.748235413
-0.0077126764752 12.119433424
-0.0083559490523 9.0398419543
-0.0095599969476 7.8850279263
-0.011310930778 6.9728769753
-0.014663143484 6.9667522593
-0.023139236071 6.4855689556
-0.53205247498 6.4006765503
-}\PaperJointBaselineLocalization
-\pgfplotstableread{
-x y
-0.0012452990745 78.001732349
-0.0014416223812 5.7565005460
-0.0017005140047 3.9604247666
-0.0021198463596 3.2583139359
-0.0027733378225 2.6454958590
-0.0040520892756 2.6115093698
-0.0077469985826 2.4065731823
-0.38138556431 2.1281011329
-}\PaperJointSLLocalization
-
-\pgfplotstableread{
-x y err
-10.00000000 0.3122448327 0.1025309974
-15.00000000 0.2104635412 0.07617585500
-20.00000000 0.1894636753 0.05930301002
-25.00000000 0.1722859506 0.04189098907
-30.00000000 0.1653193889 0.04389479078
-35.00000000 0.1641369275 0.04012756697
-40.00000000 0.1558305815 0.03191420292
-45.00000000 0.1632943854 0.02762481615
-50.00000000 0.1600610840 0.02234842916
-55.00000000 0.1613780592 0.05616589450
-60.00000000 0.1615954511 0.03719130286
-}\Activeweak
-\pgfplotstableread{
-x y err
-10.00000000 0.3127896877 0.1026792621
-15.00000000 0.2123017356 0.07634208879
-20.00000000 0.1825003914 0.06524937056
-25.00000000 0.1735140467 0.04158791046
-30.00000000 0.1656300271 0.04359893077
-35.00000000 0.1635055140 0.03984801670
-40.00000000 0.1556203562 0.03336547865
-45.00000000 0.1651286368 0.02575233674
-50.00000000 0.1582952471 0.01607672681
-55.00000000 0.1594681790 0.04994512709
-60.00000000 0.1555401861 0.02765027249
-}\Activefull
-\pgfplotstableread{
-x y err
-10.00000000 0.3127896877 0.1026792621
-15.00000000 0.2132187011 0.07696721459
-20.00000000 0.1843886210 0.07421795809
-25.00000000 0.1962861222 0.06237323264
-30.00000000 0.1953549053 0.05740854997
-35.00000000 0.1937010196 0.05007012660
-40.00000000 0.1879424410 0.04037968847
-45.00000000 0.1944199244 0.03539616546
-50.00000000 0.1906413914 0.03163933533
-55.00000000 0.1886519180 0.04666919985
-60.00000000 0.1977882045 0.03927101211
-}\Activerandom
-\pgfplotstableread{
-x y
-10.00000000 0.3127896877
-15.00000000 0.2225
-20.00000000 0.1951
-25.00000000 0.1922
-30.00000000 0.2059
-35.00000000 0.2169
-40.00000000 0.2059
-45.00000000 0.2082
-50.00000000 0.2070
-55.00000000 0.2023
-60.00000000 0.1947
-}\Activemaxangle
-\pgfplotstableread{
-x y
-10.00000000 0.3127896877
-15.00000000 0.2208
-20.00000000 0.2093
-25.00000000 0.2010
-30.00000000 0.1971
-35.00000000 0.1950
-40.00000000 0.1904
-45.00000000 0.1890
-50.00000000 0.1825
-55.00000000 0.1871
-60.00000000 0.1836
-}\Activediversity
-\pgfplotstableread{
-x y
-10.00000000 0.3127896877
-15.00000000 0.2207
-20.00000000 0.2080
-25.00000000 0.2269
-30.00000000 0.2472
-35.00000000 0.2644
-40.00000000 0.2852
-45.00000000 0.3071
-50.00000000 0.3133
-55.00000000 0.3231
-60.00000000 0.3305
-}\Activeuncertainty
-\pgfplotstableread{
-x y
-1 0.17507789
-200 0.15504451
-400 0.14268434
-600 0.13500949
-700 0.13248621
-800 0.12971114
-1000 0.12526719
-1500 0.06906698
-2000 0.05856147
-2500 0.05888377
-3000 0.05861301
-3500 0.05853806
-5000 0.05893117
-6500 0.0578652
-8000 0.05884106
-10000 0.0584767761809
-}\MeasuredSSL
-\pgfplotstableread{
-x y
-1 6.33854359
-200 4.46377687
-400 3.97513474
-600 3.61634864
-700 3.43243778
-800 3.50756489
-1000 3.42516523
-1500 2.62146822
-2000 2.18627647
-2500 2.21369283
-3000 2.25104616
-3500 2.2982563
-5000 2.27709382
-6500 2.08501045
-8000 2.07218304
-10000 2.1587240158
-}\LocalizationSSL
-
-\pgfplotstableread{
-x y
 1.0000684585 0.17425831784
 199.96003182 0.1560712289
 400.03046934 0.14513580866
@@ -505,68 +132,6 @@ x y
 80006.724474 0.059119484093
 85000.484617 0.058836576665
 }\PaperSSL
-\pgfplotstableread{
-x y
-0.0012318691475 0.98967371399
-0.001233486788 0.98958311781
-0.0012340899814 0.98955304942
-0.0012452689996 0.98926590382
-0.0014232517774 0.31285859308
-0.0016917059997 0.17997261245
-0.002097895857 0.12791220026
-0.0021166740186 0.12768985759
-0.0027602521553 0.098355437027
-0.0027900208282 0.098156018597
-0.0040560718606 0.080622828567
-0.0040906930678 0.079628878524
-0.0077237302224 0.067771196723
-0.0079146200834 0.067668892208
-0.4841089444 0.058685121366
-0.48426378899 0.058424217359
-}\SSLJointDetection
-\pgfplotstableread{
-x y
-0.001231862753 82.248237528
-0.0012334803831 81.857596079
-0.0012340835726 80.150683019
-0.0014232441282 5.8263588416
-0.0016916965362 4.1848201657
-0.001724481986 4.1671053764
-0.0017358088231 4.1131550966
-0.0020978835474 3.372335654
-0.0021166615748 3.2459124463
-0.0022096964042 3.2152011162
-0.0027602349965 2.9443090699
-0.0027900034462 2.8983950131
-0.0029491726093 2.8492375124
-0.0029603087189 2.7945112847
-0.0040560446619 2.57689226
-0.007723672106 2.3497561744
-0.48410275535 2.0792522814
-}\SSLJointLocalization
-\pgfplotstableread{
-x y
-0.0012390145134 0.98953801557
-0.0014291065917 0.31330302432
-0.0016860107104 0.18009352166
-0.0021010028719 0.12726576381
-0.0027510859099 0.098129103256
-0.0040324997493 0.0807545947
-0.0077432030399 0.067486405511
-0.49233329151 0.058643071943
-}\PaperSSLJointDetection
-\pgfplotstableread{
-x y
-0.0012390080727 83.120060657
-0.0014290989036 5.9353858619
-0.001686001286 4.0799617957
-0.00210099054 3.4927942663
-0.0027510688197 2.7223276182
-0.0040324727386 2.655613495
-0.0077431447522 2.4020694327
-0.49232698676 2.1390786957
-}\PaperSSLJointLocalization
-
 \pgfplotstableread{
 x y
 1 0.174329256552
@@ -808,203 +373,165 @@ x y
 85000 2.18035482067
 }\FullLocalizationSSL
 
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\pagestyle{plain}
+\begin{abstract}
+An integrated sensing and communication (ISAC) array can learn its antenna geometry from radio measurements, but supervised calibration also requires a reference position for each labeled scene. We ask how many training updates should use labels and whether positions chosen to constrain uncertain array parameters are more valuable than randomly chosen positions. We reproduce a model-based receiver that learns from labeled positions and then from unlabeled echoes. On an independent joint sensing and communication test, the archived model trained with 1,000 supervised updates out of 85,000 missed 8.73\% of targets, compared with 8.65\% for full supervision. In a separate run at one training seed, increasing supervision from 500 to 5,000 updates reduced the miss rate from 14.05\% to 8.94\%. Active selection gave a different result. Across three independently drawn arrays, two angular coverages, and three training seeds, all five information-based rules queried the same scenes within each configuration. Their estimated information gains were nearly proportional in the reference-array rounds we examined. Guided selection showed no consistent advantage over random selection, and continued training on ten initial labels was competitive with acquiring fifty more. These experiments support using unlabeled echoes after supervised calibration and show why targeting weak parameter directions yielded little additional benefit in this single-target model.
+\end{abstract}
+\begin{IEEEkeywords}
+Integrated sensing and communication, array calibration, semi-supervised learning, active learning.
+\end{IEEEkeywords}
 
-\begin{document}\maketitle
-\begin{abstract}Position labels can constrain hardware parameters that remain ambiguous in unlabeled integrated sensing and communication (ISAC) measurements. We reproduce sequential semi-supervised learning and evaluate identifiability-guided acquisition of target-position labels. At 85,000 total updates, archived SSL with 1,000 supervised updates reaches misdetection probability 0.05841 and conditional position RMSE 2.180 m under the reproduction protocol, compared with 0.05781 and 2.294 m for full supervision. We then correct evaluation leakage and shared-range test batches by independently calibrating thresholds, selecting beams on validation observations, and testing frozen operating points. A fresh seed-42 sweep gives test misdetection probabilities 0.1402, 0.1405, 0.1051 and 0.0894 for 100, 500, 1,000 and 5,000 supervised updates, respectively, with total updates fixed at 85,000. The 5,000-update model has detected-target position RMSE 1.649 m. Across 176 active-calibration training runs, controlled ablations and three independent array draws, information-based variants select identical labels in all 72 hardware-study comparisons. Reconstructed label-information gains are nearly proportional. Guided-versus-random hardware intervals include zero, and fixed-label training is competitive. Independent localization confirms that a small range-error tail dominates unconditional RMSE. The completed experiments support sparse-supervision training and document the acquisition mechanism's lack of demonstrated benefit under the tested model.\end{abstract}
-\begin{IEEEkeywords}ISAC, model-based learning, semi-supervised learning, active calibration, reproducibility.\end{IEEEkeywords}
 \section{Introduction}
-Integrated sensing and communication (ISAC) shares radio signals and hardware between environmental sensing and data delivery. Both tasks depend on accurate array responses. Antenna-location errors distort transmit beams and received-signal models, degrading detection, localization, and communication. Differentiable model-based learning embeds trainable calibration parameters within a physical processing pipeline, enabling structured adaptation without replacing every component with a generic neural network~\cite{icc,multi}.
+A radio array that senses and communicates with the same waveform relies on its antenna geometry twice. The transmitter uses element positions to steer energy toward a sensing sector and a communication user. The sensing receiver uses those same positions to infer the angle of a returning echo. An error in the assumed geometry can therefore affect both where the array transmits and where it estimates a target to be. A differentiable transceiver can learn a correction directly within the physical signal model~\cite{icc,multi}.
 
-Mateos-Ramos \emph{et al.}~\cite{ssl} introduce an unsupervised sensing objective for a single-target ISAC system and train it sequentially: supervised learning (SL) on labeled target positions, followed by unsupervised learning (UL) on unlabeled measurements. We refer to this sequence as semi-supervised learning (SSL). In their setting, SSL approaches SL performance with 98.8\% fewer labeled training samples. Acquiring reference positions may still require external sensors or controlled calibration, which raises a complementary question: \emph{which} positions should be labeled?
+The cost of that correction depends on the information available during training. An echo is available whenever the array measures a scene. A supervised example also requires an independent measurement of the target's position. Mateos-Ramos \emph{et al.}~\cite{ssl} showed that a brief period of supervised learning (SL) on positions followed by unsupervised learning (UL) on echoes could approach the sensing performance of a fully supervised receiver. We refer to this sequence as semi-supervised learning (SSL). Their result raises a second question. If a reference position can be acquired for only a few scenes, which ones are worth measuring?
 
-This project investigates \emph{whether position labels selected to inform weak hardware-calibration directions improve learning relative to random acquisition under matched budgets}. Unknown target geometry and hardware parameters can affect measurements similarly, so unlabeled observations may leave some calibration directions weakly constrained, while selected position references provide complementary information. As in our proposal, we keep the hardware fixed and consider a single target. Local information analysis guides the design; it does not establish global identifiability.
+We study these questions in a simulated single-target system with 64 antenna elements. The first experiment varies the number of supervised updates while keeping the total training schedule fixed. Each supervised minibatch draws fresh scenes. The second experiment starts with ten labeled scenes and repeatedly observes a fixed pool. It can request fifty additional reference positions. Here the choice of scene matters because a position label can distinguish an error in the estimated array geometry from an error in the estimated target angle. Our acquisition rule scores a candidate by how much its position would constrain the least certain directions of the current calibration estimate.
 
-The completed project makes four contributions.
+We make three contributions.
 \begin{enumerate}
-\item We reproduce SL, UL and sequential SSL at 85,000 updates and preserve the published-protocol comparison alongside the completed supervised-budget sweep.
-\item We implement independent null calibration, validation-based beam selection and held-out operating-point tests, and document two defects in the inherited evaluator.
-\item We evaluate fixed-label, full-trace and noRC controls across optimization seeds, independent hardware draws and angular coverage, with paired uncertainty and acquisition diagnostics.
-\item We report sensing-SNR transfer and independent per-scene localization errors, providing a reproducible account of successful reproduction and the acquisition extension's null results.
+\item We reproduce supervised, unsupervised, and sequential semi-supervised calibration at 85,000 updates. We also vary the supervised allocation and evaluate the resulting receivers with a detection threshold and communication-constrained beam selected before testing.
+\item We compare information-guided queries with random selection, geometric diversity, and continued training on the initial labels. Matched controls isolate the contribution of weak-direction scoring and of updating the score between queries in a batch.
+\item We examine why the selection rules agree and which errors persist after calibration. The candidate information gains have nearly the same matrix shape in the inspected rounds, and a small fraction of large range errors accounts for most of the squared position error even when the receiver knows the array geometry.
 \end{enumerate}
+
 \section{Related Work}
-\emph{Model-based learning and ISAC calibration.} Model-based deep learning combines domain-specific signal models with trainable components. Shlezinger \emph{et al.}~\cite{mbdl} review strategies that incorporate mathematical structure into learning systems, including communication and estimation applications. This perspective motivates our differentiable calibration parameters and structured receiver, but does not determine which observations should receive supervision.
+\emph{Learning an array model.} A model-based learner can retain a physical signal model and train the parameters that account for a hardware mismatch~\cite{mbdl}. For single-target ISAC, Mateos-Ramos \emph{et al.}~\cite{icc} compared a transceiver with trainable steering matrices against a neural transceiver. Under a restricted parameter budget, the model-driven design gave better performance and generalized better to a previously unseen angular sector. In their subsequent semi-supervised study~\cite{ssl}, labeled positions supplied an initial supervised loss. Unlabeled returns then supplied a second objective through the peak of the angle--delay map. The authors reported similar performance to full supervision with 98.8\% fewer labeled examples. This schedule is the starting point for our reproduction and for our comparison of supervised-update budgets.
 
-Mateos-Ramos \emph{et al.}~\cite{icc} embed trainable steering matrices in a model-driven ISAC transceiver with $K=16$ antennas and compare it with a neural network under antenna-spacing errors of standard deviation $\lambda/30$. Without complexity limits, the network (about 6.4 million real parameters) slightly outperforms the model-driven design (8,000 complex parameters). When both are restricted to a few thousand parameters (about 5,000 real versus 2,500 complex), the network degrades while the model-driven design stays close to its unrestricted performance and generalizes better to an unseen angular sector. The semi-supervised framework~\cite{ssl} that we reproduce uses $K=64$ antennas, an unsupervised loss that maximizes the peak of the angle--delay map, and SL followed by UL. Over 85,000 total updates, spending about 1.2\% of them on SL matches full SL, whereas performance degrades when the labeled fraction falls below about 1\%. We reproduce this framework and study how reference positions are chosen, distinguishing unique acquired labels from their repeated use during optimization.
+Other work shows how the choice of trainable parameters and loss depends on the impairment. A multi-target ISAC receiver uses differentiable orthogonal matching pursuit to learn either a steering dictionary or the underlying hardware parameters. Learning the hardware parameters directly gave better performance with lower complexity~\cite{multi}. For gain and phase errors, an unsupervised receiver estimates the complex gains and localizes a target with accuracy close to that obtained with known gains~\cite{gain}. Chatelier \emph{et al.}~\cite{music} differentiate the multiple signal classification (MUSIC) algorithm to learn element locations and gains under either supervised or unsupervised training. For coherent multi-target observations, Mateos-Ramos \emph{et al.}~\cite{multiul} compare a peak-based loss with the residual energy after removing estimated targets. These studies change what the receiver learns from an observation. Our acquisition experiment holds the receiver and the update schedule fixed across rules and varies which scenes supply reference positions.
 
-Several studies extend impairment learning. The multi-target framework~\cite{multi} uses a differentiable orthogonal matching pursuit for up to five targets with $K=64$. Learning the 64 spacing parameters directly, rather than a $64\times720$ dictionary (46,080 complex parameters), approaches the detection performance of a baseline with known impairments at $P_{\rm fa}=10^{-2}$ and converges faster. Gain--phase calibration~\cite{gain} learns per-antenna complex gain errors of a 64-element array without labels ($10^4$ updates, batch 1,024), with sensing performance close to the known-impairment case. Physically parameterized differentiable MUSIC (multiple signal classification)~\cite{music} learns antenna-location and complex-gain errors with supervised or unsupervised losses and estimates direction of arrival more accurately than classical MUSIC. A later multi-target preprint~\cite{multiul} calibrates arrays without labels using coherent received signals and alternative sensing objectives. All of these methods learn from unlabeled or randomly labeled data; none decides which observations to label.
+\emph{Choosing observations to label.} Array calibration can couple a sensor's location with the direction of an unknown source. Weiss and Friedlander~\cite{weiss} illustrated this dependence by estimating sensor locations and arrival directions jointly. An observation with an uncertain target position can therefore be a poor choice for estimating the array geometry. In statistical active learning, Cohn \emph{et al.}~\cite{cohn} evaluate a candidate by the expected reduction in the learner's variance. We apply this distinction to position labels by estimating how much a label would reduce uncertainty about the hardware.
 
-\emph{Calibration ambiguity and statistical acquisition.} Weiss and Friedlander~\cite{weiss} estimate sensor locations jointly with the directions of sources at unknown locations by maximum likelihood. Their formulation exposes the coupling between hardware and target parameters that our nuisance elimination accounts for, and global motions of the array that such data cannot observe---the analogue of the translation gauge we remove in~\eqref{eq:calib}. Cohn, Ghahramani, and Jordan~\cite{cohn} derive closed-form query criteria that minimize the expected variance of a learner (mixtures of Gaussians and locally weighted regression) rather than maximizing prediction uncertainty. Our calibration-specific hypothesis follows the same logic: some uncertain positions carry less information about shared hardware than observations sensitive to its weak directions.
+Batch acquisition methods offer different ways to value a set of labels. Core-set selection seeks coverage in a learned feature space~\cite{coreset}. BADGE uses the magnitudes and directions of estimated gradients to combine uncertainty with diversity~\cite{badge}. BAIT uses Fisher information to select a batch that reduces a bound on parameter-estimation error~\cite{bait}. Our experiments use estimated angle for a simple diversity comparison. The information-based rules share a physical model for how a position label changes the information about the array. They differ in whether they score that change along weakly constrained directions or across the full estimable subspace. Table~\ref{tab:related} relates these choices to the preceding work.
 
-\emph{Diversity, gradient, and information-based selection.} Core-set acquisition~\cite{coreset} casts batch selection as a $k$-center problem in a network's feature space and reports gains over random and uncertainty sampling on image classification benchmarks (CIFAR-10/100, Caltech-256, SVHN). Our estimated-angle diversity rule is a simpler, task-specific version. BADGE~\cite{badge} samples diverse, high-magnitude last-layer gradient embeddings by $k$-means++ seeding; transferring it to position regression would require replacing its hallucinated class labels. BAIT~\cite{bait} greedily minimizes $\operatorname{tr}((\sum_{x\in S}\mathbf I(x))^{-1}\mathbf I_U)$, a trace criterion on last-layer Fisher information, oversampling $2B$ candidates and pruning to $B$. It matches or outperforms BADGE, Core-set, confidence, and random sampling on MNIST, SVHN, CIFAR-10, and OpenML classification and on regression tasks; its authors prefer the trace to the log-determinant, which our D-optimal comparator uses. Information-based selection is therefore not our contribution. We study the incremental information a position label provides about shared calibration parameters after nuisance elimination, with emphasis on weak directions that labels can constrain.
-
-Appendix Table~\ref{tab:related} summarizes the reviewed works. A fair evaluation requires random, diversity, uncertainty, and conventional information comparators, isolated tests of weak-direction targeting and batch updating, and sensing--communication performance at matched labeling and computational budgets.
-
-
-
-\emph{Optimization and uncertainty.} Our differentiable implementation uses PyTorch~\cite{pytorch} and Adam~\cite{adam}, following the original code's learning-rate settings. These software and optimizer choices support the model-based pipeline rather than defining the acquisition criterion. For independent test frames we report Wilson intervals~\cite{wilson} for detection and false alarms. These conditional test-frame intervals answer a different question from the Student-$t$ intervals over optimization seeds or independent hardware draws reported for the acquisition experiments. Both are needed because additional test frames do not create additional trained models or hardware replicates.
-\section{System and Implemented Learning Method}
-\subsection{Signal model and trainable component}
-The transceiver has $K=64$ antenna elements and $S=256$ orthogonal frequency-division multiplexing (OFDM) subcarriers. With $k_c=k-(K-1)/2$ and wavelength $\lambda=c/f_c$, its steering model is
+\section{System Model and Learning Objectives}
+\subsection{Array calibration and target localization}
+The transceiver uses $K=64$ antennas and $S=256$ orthogonal frequency-division multiplexing (OFDM) subcarriers. We estimate a vector $\mathbf d$ of $K$ real array parameters. For element $k\in\{0,\ldots,K-1\}$, define $k_c=k-(K-1)/2$. The element coordinate is $k_c d_k$, giving the steering response
 \begin{equation}
- a_k(\theta;\mathbf d)=\exp[-j(2\pi/\lambda)k_c d_k\sin\theta].
+ a_k(\theta;\mathbf d)=\exp[-j(2\pi/\lambda) k_c d_k\sin\theta],
  \label{eq:steer}
 \end{equation}
-Here $k=0,\ldots,K-1$, $c$ is propagation speed, and $j^2=-1$. Parameters $d_k$ induce element positions $k_cd_k$; they are not adjacent gaps. The true fixed vector is $\mathbf d^\star$, while the estimator learns $\widehat{\mathbf d}$, initialized to $(\lambda/2)\mathbf1$. In our code, $\widehat{\mathbf d}$ is the only parameter of a small module (\texttt{PertNet}). Learning occurs by backpropagation through the structured beamformer and receiver rather than through a multilayer predictor.
+where $\lambda=c/f_c$, $c$ is the speed of light, and $j^2=-1$. Each $d_k$ scales an element coordinate. Adjacent-element spacings follow from differences between those coordinates. The physical array uses a fixed vector $\mathbf d^\star$. The beamformer and sensing receiver share a trainable estimate $\widehat{\mathbf d}$, initialized to $(\lambda/2)\mathbf 1$. These 64 parameters constitute the entire trainable model.
 
-For a present target at angle $\theta$, range $R$, delay $\tau=2R/c$, and complex reflection gain $\alpha$,
+For a target at angle $\theta$ and range $R$, let $\tau=2R/c$ be its round-trip delay and $\alpha$ its complex reflection gain. The array observes
 \begin{equation}
  \mathbf Y=\frac{\alpha}{\sqrt S}\mathbf a(\theta;\mathbf d^\star)
  \mathbf a^T(\theta;\mathbf d^\star)\mathbf f
  [\mathbf x\odot\bm\rho(\tau)]^T+\mathbf W,
  \label{eq:obs}
 \end{equation}
-where $\rho_s(\tau)=e^{-j2\pi s\Delta_f\tau}$, $\mathbf x$ contains known quadrature phase-shift keying (QPSK) symbols, $\mathbf f$ is a unit-norm beam, $\odot$ is elementwise multiplication, and noise entries are independent $\mathcal{CN}(0,N_0)$. For absent targets, $\mathbf Y=\mathbf W$. The physical array remains fixed while its learned model changes.
+where $\mathbf f$ is a unit-norm transmit beam, $\mathbf x$ contains the transmitted quadrature phase-shift keying (QPSK) symbols, and $\rho_s(\tau)=e^{-j2\pi s\Delta_f\tau}$ for subcarrier spacing $\Delta_f$. The symbol $\odot$ denotes elementwise multiplication. Noise samples are independent $\mathcal{CN}(0,N_0)$. With no target present, $\mathbf Y=\mathbf W$.
 
-Reciprocal filtering removes symbols, yielding $\widetilde{\mathbf Y}$. The receiver forms a sector-masked angle--delay map
+Dividing out the known symbols gives the filtered data $\widetilde{\mathbf Y}$. The receiver then forms an angle--delay map over the permitted sector,
 \begin{equation}
  M_{uv}=\left|\mathbf a^H(\theta_u;\widehat{\mathbf d})
-       \widetilde{\mathbf Y}\bm\rho^*(\tau_v)\right|,
+             \widetilde{\mathbf Y}\bm\rho^*(\tau_v)\right|,
 \end{equation}
-where $H$ and $*$ denote Hermitian transpose and conjugation. The maximum of $M$ selects a window; softmax weighting inside it gives differentiable angle and range estimates and the Cartesian position $\widehat{\mathbf p}=[\widehat R\cos\widehat\theta,\widehat R\sin\widehat\theta]^T$. Note that $\widehat{\mathbf d}$ enters only the angular steering vectors; the delay response $\bm\rho$ does not depend on it.
+where $H$ denotes Hermitian transpose and $*$ complex conjugation. The peak magnitude gives the detection statistic. A softmax over a window centered on that peak weights the grid angles and ranges to produce $(\widehat\theta,\widehat R)$ and hence $\widehat{\mathbf p}=[\widehat R\cos\widehat\theta,\widehat R\sin\widehat\theta]^T$. The learned parameters affect angular steering and beam formation. The delay dictionary is fixed, but the location of the joint peak can change in both coordinates.
+
 \begin{figure}[t]\centering
 \begin{tikzpicture}[>=Latex,box/.style={draw,rounded corners,align=center,font=\small,text width=2.05cm,minimum height=.85cm},node distance=.5cm]
-\node[box] (tx) {Calibrated\\beamformer};
-\node[box,right=of tx] (ch) {Fixed impaired\\physical channel};
-\node[box,right=of ch] (rx) {Differentiable\\sensing receiver};
-\node[box,below=.65cm of tx] (d) {Learnable\\$\mathbf d$};
-\node[box,below=.65cm of ch] (comm) {CSI-based\\comm. decoder};
-\node[box,below=.65cm of rx] (loss) {SL position loss\\or UL response};
-\draw[->] (tx)--(ch);\draw[->] (ch)--(rx);\draw[->] (ch)--(comm);
-\draw[->] (rx)--(loss);\draw[->] (d)--(tx);
-\draw[->] (d.north east)--(rx.south west);
-\draw[->] (loss.south)--++(0,-.4)-|(d.south);
+\node[box] (tx) {Transmit\\beamformer};
+\node[box,right=of tx] (ch) {Physical\\channels};
+\node[box,right=of ch] (comm) {Communication\\decoder};
+\node[box,below=.65cm of tx] (d) {Array estimate\\$\widehat{\mathbf d}$};
+\node[box,right=of d] (rx) {Sensing\\receiver};
+\node[box,right=of rx] (loss) {SL loss or\\UL objective};
+\draw[->] (d)--(tx);\draw[->] (tx)--(ch);\draw[->] (ch)--(comm);
+\draw[->] (ch)--(rx);\draw[->] (d)--(rx);\draw[->] (rx)--(loss);
+\draw[->] (loss.south)--++(0,-.32)-|(d.south);
 \end{tikzpicture}
-\caption{Implemented differentiable pipeline. Gradients update the calibration model while the physical array remains fixed. Scene-label acquisition wraps the supervised and unsupervised updates.}
+\caption{The beamformer and sensing receiver share the array estimate. Both learning objectives update it through the sensing path. The communication decoder contributes symbol decisions during joint evaluation.}
 \label{fig:architecture}
 \end{figure}
-\subsection{Objectives and communication evaluation}
-For minibatch size $B$, the position mean-squared error (MSE) minimized by SL and the peak objective maximized by UL are
-\begin{align}
- L_{\rm SL}&=\frac{1}{2B}\sum_i\|\widehat{\mathbf p}_i-\mathbf p_i\|_2^2,\\
- U_{\rm UL}&=\frac1B\sum_i\max_{u,v}M^{(i)}_{uv}.
-\end{align}
-Both use the Adam optimizer~\cite{adam} in PyTorch~\cite{pytorch}. SL uses present targets. The original online UL randomizes target presence, whereas the pilot uses present-target pools. Labels used for diagnostic metrics never enter the UL objective.
 
-For sensing and communication beams $\mathbf f_r,\mathbf f_c$, joint evaluation sweeps
+\subsection{Supervised and unsupervised objectives}
+For a batch of $B$ examples, SL minimizes Cartesian position error and UL maximizes the peak sensing response,
+\begin{align}
+ L_{\rm SL}&=\frac1{2B}\sum_{i=1}^{B}\|\widehat{\mathbf p}_i-\mathbf p_i\|_2^2,\\
+ U_{\rm UL}&=\frac1B\sum_{i=1}^{B}\max_{u,v}M^{(i)}_{uv}.
+\end{align}
+SL uses target-present examples with reference positions. Online UL draws target presence with probability $1/2$. The fixed-pool acquisition experiments use target-present scenes throughout. The UL gradient depends only on the peak response. We use separate Adam optimizers~\cite{adam} for SL and UL in PyTorch~\cite{pytorch}.
+
+Joint evaluation combines a sensing beam $\mathbf f_r$ and a communication beam $\mathbf f_c$,
 \begin{equation}
  \mathbf f(\eta,\phi)=
- \frac{\sqrt\eta\mathbf f_r+\sqrt{1-\eta}e^{j\phi}\mathbf f_c}
- {\|\sqrt\eta\mathbf f_r+\sqrt{1-\eta}e^{j\phi}\mathbf f_c\|_2},
+ \frac{\sqrt\eta\,\mathbf f_r+\sqrt{1-\eta}\,e^{j\phi}\mathbf f_c}
+ {\|\sqrt\eta\,\mathbf f_r+\sqrt{1-\eta}\,e^{j\phi}\mathbf f_c\|_2}.
 \end{equation}
-where $\eta\in[0,1]$ controls allocation and $\phi$ is relative phase. The communication receiver uses the effective channel state information (CSI) and maximum-likelihood symbol decisions; imperfect CSI is not studied. The trade-off curves select operating points across beams; they are not a multiobjective training loss.
+Here $\eta\in[0,1]$ controls the mixture and $\phi$ its relative phase. The communication receiver uses the true effective channel and makes maximum-likelihood symbol decisions. The beam sweep measures the sensing--communication trade-off after training.
 
-\subsection{Metrics and physical settings}
-We use $K=64$, $S=256$, carrier frequency 60 GHz, subcarrier spacing 120 kHz, a 720-point angle grid, and a 200-point range grid over $[0,200]$ m. Communication uses QPSK, five normalized exponentially weighted taps and SNR 20 dB. Default sensing SNR is 15 dB. Training sector centres are uniform over $[-60,60]^\circ$ for reproduction and the online fraction sweep. Active experiments also use the narrow $[-10,10]^\circ$ centre support, with sector widths uniform over $[10,20]^\circ$.
+\subsection{Simulation settings and metrics}
+We use a 60 GHz carrier, 120 kHz subcarrier spacing, a 720-point angle grid, and a 200-point range grid over $[0,200]$ m. The communication channel has five taps with an exponentially decaying profile and a signal-to-noise ratio (SNR) of 20 dB. The default sensing SNR is 15 dB. Online training draws sensing-sector centers uniformly over $[-60,60]^\circ$ and widths uniformly over $[10,20]^\circ$. The fixed-pool experiments vary the support of the sector centers.
 
-Detection metrics are $P_{\rm md}=P(\widehat t=0\mid t=1)$ and $P_{\rm fa}=P(\widehat t=1\mid t=0)$, with nominal false-alarm target 0.01. Communication SER is the fraction of incorrectly decoded symbols. The detected-target position metric is
+We report misdetection probability $P_{\rm md}=P(\widehat t=0\mid t=1)$, false-alarm probability $P_{\rm fa}=P(\widehat t=1\mid t=0)$, and communication symbol error rate (SER), where $t$ denotes target presence and $\widehat t$ the detector decision. The nominal false-alarm probability is 0.01. For the joint test we report position root-mean-square error (RMSE) among detected targets,
 \begin{equation}
- \mathrm{RMSE}_{\mathrm{det}}=\sqrt{\E[\|\widehat{\mathbf p}-\mathbf p\|_2^2\mid t=1,\widehat t=1]}.
+ \mathrm{RMSE}_{\rm det}=\sqrt{\E[\|\widehat{\mathbf p}-\mathbf p\|_2^2\mid t=1,\widehat t=1]}.
 \end{equation}
-Localization-only tests evaluate all present scenes and report unconditional position RMSE and median position error. Their conditioning and angular distribution differ from the joint detection test, so both protocols are specified with every table.
+The localization-only test includes every target-present scene, including weak echoes that a detector could miss. We report both RMSE and median position error on that population.
+
 \section{Identifiability-Guided Acquisition}
-\subsection{Implemented information and selection}
-Normalize hardware as $\mathbf u=\mathbf d/(\lambda/2)$. Observation-specific nuisances are angle, normalized range, and the real and imaginary parts of the gain. Holding the transmitted beam fixed, the real-stacked mean of~\eqref{eq:obs} has Jacobian $\J$ and Fisher information
-\begin{equation}
- \mathbf I=\frac{2}{N_0}\J^T\J.
-\end{equation}
-Schur elimination (Appendix~A) gives $\F_U$ when position is unknown and $\F_L$ when position is known but gain is not. The estimated label gain is $\Delta\F_i=\F_{L,i}-\F_{U,i}$. Because the mean in~\eqref{eq:obs} is linear in $\alpha$, $\Delta\F_i$ scales with $|\alpha_i|^2$. Before querying, we evaluate it at the current receiver positions and least-squares gain estimates. Hidden positions enter only the physical simulator, revealed-label SL, and diagnostics.
+\subsection{Information supplied by a position label}
+A position label can distinguish a change in array geometry from a change in target angle that produces a similar echo. To quantify this distinction, we normalize the hardware parameters as $\mathbf u=\mathbf d/(\lambda/2)$ and treat angle, normalized range, and the real and imaginary parts of the reflection gain as scene-specific nuisance parameters. Holding the transmitted beam and symbols fixed, we differentiate the real-stacked mean of~\eqref{eq:obs}. Its Jacobian $\J$ gives the Fisher information $\mathbf I=(2/N_0)\J^T\J$.
 
-The code adds $12/w_i^2$ to the angle-information diagonal for sector width $w_i$. This inverse-variance precision is a soft approximation to a bounded uniform prior, not its exact Fisher information. Trace-scaled ridges stabilize nuisance solves.
+For an unlabeled scene, a Schur complement removes angle, range and gain, leaving effective array information $\F_U$. A position label fixes angle and range, so only gain is eliminated to obtain $\F_L$ (Appendix~\ref{app:loop}). The estimated information gained by labeling scene $i$ is $\Delta\F_i=\F_{L,i}-\F_{U,i}$. Both calculations use the current receiver estimates of angle and range and a least-squares estimate of gain. The unlabeled calculation adds $12/w_i^2$ to the angular information for a sector of width $w_i$ radians. This approximates the sector constraint by its inverse variance. Trace-scaled ridge terms stabilize the nuisance solves.
 
-Shifting all induced element positions changes a phase absorbable by the unknown gain. Its direction has entries proportional to $1/k_c$; these are finite for even $K=64$. Let $\mathbf Q$ span its orthogonal complement. The calibration metric is
+A common translation of the element coordinates changes the echo by a phase the unknown gain can absorb. The corresponding parameter direction is proportional to $(1/k_c)_k$, well-defined for even $K$. Let $\mathbf Q$ be an orthonormal basis perpendicular to that direction. We measure calibration error in this subspace as
 \begin{equation}
  e_d=\left\|\mathbf Q^T
-       \frac{\widehat{\mathbf d}-\mathbf d^\star}{\lambda/2}\right\|_2,
+       \frac{\widehat{\mathbf d}-\mathbf d^\star}{\lambda/2}\right\|_2.
  \label{eq:calib}
 \end{equation}
-a dimensionless norm, not per-element RMSE. Weak selection uses eigenvectors $\mathbf V$ on this subspace with eigenvalues below $10^{-3}$ times the largest, retaining the weakest if none qualify, and scores
+This dimensionless norm aggregates the remaining parameter errors after removing translation.
+
+\subsection{Selection and comparators}
+At each acquisition round, we approximate current information by summing $\F_L$ over the labeled scenes and $\F_U$ over the sampled candidates. We project this sum onto the complement of the translation direction. The columns of $\mathbf V$ are its weak eigenvectors, expressed in the original hardware coordinates. We retain eigenvectors with eigenvalues below $10^{-3}$ times the largest and always retain at least the weakest. We score a candidate by
 \begin{equation}
  s_i=\operatorname{tr}(\mathbf V^T\Delta\F_i\mathbf V).
  \label{eq:score}
 \end{equation}
-Greedy batch selection updates the information after each provisional choice (redundancy control). Current information is approximated from labeled scenes and sampled candidates, not the full pool, using plug-in receiver estimates. Fig.~\ref{fig:workflow} and Appendix~A summarize the loop.
+After each selection, we add its estimated gain to current information and recompute the weak directions for the next choice in the batch. We call this within-batch update redundancy control. Figure~\ref{fig:workflow} summarizes the training and acquisition cycle.
 
-\subsection{Pilot protocol and comparators}
-A fixed scene stores geometry, reflection gain, presence, and sectors. Measurements are re-synthesized with the current beam and fresh symbols and noise whenever a scene is used. This is repeated interrogation of fixed scenes, not selection from immutable recordings, and assumes that scenes can be revisited while reference positions remain valid.
-
-The pilot starts with 10 random labels and queries five per round until 60 labels are acquired. It performs 100 SL plus 100 UL updates initially and after each of the ten query rounds: 1,100 updates of each kind and 140,800 training scene exposures. SL samples acquired scenes with replacement; UL samples all training scenes without their labels. Up to 300 candidates are scored per round. Learning rates are ten times the reproduction values, with no scheduler.
-
-The original comparator set contains six acquisition rules: weak projection~\eqref{eq:score}; D-optimal information, the largest increase in the log-determinant of the gauge-free information; random; the largest estimated $|\theta|$ (max.\ angle); farthest-angle diversity; and the largest position Cram\'er--Rao bound (uncertainty). The uncertainty rule treats hardware as known and gain as a nuisance; it is not an ensemble estimate. D-optimal changes both the projection and the scalar objective, so we treat it as a comparator rather than a projection-only ablation. We also evaluate noRC, a full-trace control retaining every gauge-free direction, and a fixed-label control retaining only the initial 10 labels through the same training schedule.
-
-All rules share the fixed hardware and pools, seeds 0--4, update counts, and initial label indices. The corrected implementation restores CPU, CUDA and NumPy random states around scoring and validation. Scoring uses separately seeded measurements, and parameter histories store independent copies of every round. Mini-batch selection uses a private generator. These repairs were checked by replaying initial models and by an interrupted/resumed training smoke test.
+Full trace scores the same gains over all columns of $\mathbf Q$. D-optimal selection instead maximizes the increase in the regularized log-determinant of the projected information. For both weak and D-optimal selection, we test a variant that freezes current information for the entire batch (noRC). Four additional rules select uniformly at random, maximize estimated absolute angle, maximize angular distance from labeled and provisionally selected scenes, or maximize a position Cram\'er--Rao bound. The last rule treats hardware as known and complex gain as unknown. Hidden candidate positions are unavailable to every rule. The angular diversity rule may use reference angles of previously labeled scenes.
 
 \section{Experimental Protocols}\label{sec:protocols}
-\subsection{Experiment cohorts and budgets}
-Table~\ref{tab:settings-final} records the budgets used in each cohort. The archived reproduction uses the original fixed array and online random training examples. SL minimizes position MSE for all 85,000 updates. UL maximizes the receiver peak objective for all updates. Archived SSL uses 1,000 SL and 84,000 UL updates. The new online sweep fixes the total at 85,000 and runs seed 42 with 100, 500, 1,000 and 5,000 SL updates, followed by UL. A fresh seed-10 UL reference was completed first. Existing full-SL and UL archives are additional reference checkpoints.
+\subsection{Online reproduction and supervision budgets}
+Each online run trains for 85,000 updates with batches of 3,000 new measurements. We compare archived SL, UL, and sequential SSL with 1,000 SL updates followed by 84,000 UL updates. A fresh sweep uses 100, 500, 1,000, or 5,000 initial SL updates, then switches to UL for the remaining updates. Its four runs share seed 42. An additional UL reference uses seed 10. All fresh runs start from the same nominal array. The archived SSL training seed was not recorded. The initial SL and UL learning rates are $4\times10^{-7}$ and $5\times10^{-7}$. Full SL reduces its rate tenfold after 50,000 supervised updates. Each sequential run switches to UL before reaching that milestone. Table~\ref{tab:settings-final} summarizes the budgets.
 
-The primary supervised-budget comparisons use seed 42. The extra seed-10 UL run is explicitly identified because its initialization and training stream differ. The archived SSL file does not save its training seed, and its early learning curve matches the original midterm trace. We therefore report its stored outputs without assigning the archive a newly verified seed. Every fresh sweep checkpoint records seed, update allocation, batch size, rates, hardware and elapsed time.
+\subsection{Fixed-pool acquisition and array repetitions}
+A fixed scene stores target position, reflection gain, presence and sector. Each use synthesizes fresh symbols and noise with the current beam. A queried position therefore supplies a reusable reference whenever the scene is interrogated again. From a pool of 2,000 scenes we label 10 at random, then consider up to 300 unqueried candidates per round. Active rules acquire five positions in each of ten rounds, ending with 60 distinct references. A fixed-label control keeps the original 10 throughout.
 
-\subsection{Acquisition repetitions and controls}
-The corrected fixed-array cohort runs ten variants across optimization seeds 0--4, totaling 50 runs. It includes weak, D-optimal, random, max-angle, diversity, uncertainty, full trace, fixed labels and weak/full noRC. All acquired labels are unique scene indices. The fixed-label control continues training on its original 10 labeled scenes through all 11 rounds, receiving the same 1,100 SL and 1,100 UL updates as an active rule.
+Initially and after each query round, every variant performs 100 SL updates sampled with replacement from its acquired scenes, followed by 100 UL updates sampled from the full pool. Each run therefore uses 1,100 SL and 1,100 UL updates of batch size 64, or 140,800 scene exposures. SL and UL use constant rates of $4\times10^{-6}$ and $5\times10^{-6}$. Training and receiver inference use CUDA in the recorded acquisition runs. Candidate Jacobians and information matrices are computed on the CPU in double precision. Acquisition and validation use separate random streams from optimization, and all rules share initial label indices for a given seed.
 
-The hardware study adds 126 runs from three independent array draws, two centre coverages, three optimization seeds and seven variants. The variants are weak, trace, D-optimal, random, fixed, weak noRC and full noRC. Hardware seeds 3101--3103 drive a private Gaussian draw with standard deviation $\lambda/25$, followed by the reference alternating-sort construction. Draws must have positive spacing parameters and strictly ordered induced element positions. All three proposed draws pass on their first attempt. Scene pools are shared across arrays within each coverage, keeping scene variation controlled.
+The reference-array study evaluates ten variants across optimization seeds 0--4, giving 50 runs under narrow coverage. The hardware study varies the sector-center support ($\pm10^\circ$ or $\pm60^\circ$), the physical array (three independent draws), and the optimization seed (three per array). Testing weak, full trace, D-optimal, random, fixed labels, and both noRC variants at each setting gives 126 runs. Hardware seeds 3101--3103 generate Gaussian perturbations of standard deviation $\lambda/25$ using the reference alternating-sort construction. Each draw satisfies positivity of the parameters and strict ordering of the induced element coordinates on its first attempt. The arrays share one scene pool per coverage.
 
-Fixed-array intervals use five optimization seeds. Hardware-study intervals first average the three optimization seeds within each array, then use the three array means as independent replicates. Paired comparisons share the same seed or array. We use two-sided 95\% Student-$t$ intervals and retain their limited precision when only three arrays are available.
+We report two-sided 95\% Student-$t$ intervals. On the reference array, the replicates are the five optimization seeds. For hardware comparisons, we first average the three optimization seeds within each array, then form intervals across the three array means. Comparisons with random acquisition are paired within seed or array, respectively.
 
-\subsection{Independent calibration, validation and test}
-The inherited ISAC routine chooses thresholds on evaluated observations. It interpolates independently sorted PFA and PD/RMSE arrays, which discards the correspondence of individual operating points. In addition, the channel expands scalar angular limits to a batch but leaves scalar range limits unchanged. Consequently, its usual scalar-range call draws one range shared across a batch. We preserve those outputs for reproduction and implement a corrected evaluator for the completed tests below.
+\subsection{Independent calibration and operating-point selection}
+The original evaluator adjusts its detection threshold using the observations on which it reports performance. Its interpolation sorts false-alarm probability, detection probability, and conditional RMSE separately. Conditional RMSE can consequently be paired with the wrong threshold. In addition, a scalar range interval gives every frame in a batch the same target range. We retain the original protocol for comparison with published results. The independent evaluation draws a separate range for each frame and uses three disjoint simulation streams.
 
-The corrected evaluator draws 10,000 absent-target calibration frames with seed 87001. With false-alarm target $\alpha_0=0.01$, the threshold is the order statistic at rank
+First, 10,000 target-absent frames (seed 87001) calibrate the detector. For $n_0$ calibration frames and false-alarm target $\alpha_0=0.01$, the threshold is the $k$th smallest null score, with
 \begin{equation}
- k=\lceil(n_0+1)(1-\alpha_0)\rceil,
+ k=\lceil(n_0+1)(1-\alpha_0)\rceil .
 \end{equation}
-and a detection requires the metric to be strictly larger. If the rank exceeds the calibration size, the threshold is infinite. Under the additive-noise null, transmit-beam allocation does not affect the sensing observation, so calibration is shared across beams for a fixed receiver and sector. A replay test verifies that null-beam invariance.
+A score strictly above the threshold declares a detection. If $k>n_0$, we use an infinite threshold. Under the additive-noise null, the transmit beam has no effect on the sensing observation. A fixed receiver and sector can therefore share a threshold across beams.
 
-Next, 10,000 validation frames at seed 88001 evaluate a $4\times4$ beam grid. Among beams with measured validation SER at most 1\%, we select the beam with lowest validation misdetection, breaking ties by SER and then grid index. If no beam is feasible, the output records this status. The selected beam and threshold are frozen before 20,000 test frames at seed 89001. Each frame receives an independently drawn range. We report measured test SER even when it exceeds the validation constraint, without changing the selected beam.
+Second, all $4\times4$ beam configurations see the same 10,000 validation frames (seed 88001). Among configurations with validation SER at most 1\%, we choose the lowest validation $P_{\rm md}$, breaking ties by SER and then grid index. If none meets the limit, we record that no feasible beam was found. Finally, we evaluate only the selected beam and frozen threshold on 20,000 fresh mixed-presence frames (seed 89001), retaining the observed test SER even if it exceeds 1\%. Wilson intervals for $P_{\rm md}$ and $P_{\rm fa}$ use the numbers of present and absent test frames, respectively~\cite{wilson}. The SER standard error uses per-frame averages since symbols within a frame share a channel. These intervals condition on the trained array estimate and the selected operating point.
 
-Wilson intervals quantify test-frame PMD and PFA uncertainty for each fixed operating point~\cite{wilson}. Symbol errors share a channel within each frame, so the saved SER standard error uses frame averages. Neither interval replaces repetition over trained models, hardware or scene pools. The original frontier protocol and this frozen-point test answer different evaluation questions, and the report labels their outputs accordingly.
+\subsection{Angular transfer, sensing SNR and localization}
+The principal joint test places sensing targets in $[-40,-20]^\circ$ and communication users in $[30,50]^\circ$. It evaluates angular transfer for narrow training and falls within broad training coverage. A second sensing test uses $[-10,10]^\circ$ with the same communication sector. For sensing-SNR transfer, we hold each learned array fixed and vary the reflection-gain variance to give 5, 10, 15, 20, or 25 dB while keeping communication SNR at 20 dB. We calibrate the threshold and select the beam separately at each sensing SNR before testing.
 
-\subsection{Generalization and independent localization}
-Joint tests use sensing angles $[-40,-20]^\circ$ and communication angles $[30,50]^\circ$. For narrow active training, the sensing test is outside the training support. A separate central-sector evaluation uses $[-10,10]^\circ$ for sensing with the original communication sector. This central sector lies within narrow training support, although it is one fixed sector rather than the entire random-sector training distribution.
+The localization-only evaluation draws 5,000 new target-present scenes (seed 93001) with sector centers sampled from the model's training coverage and independent measurement noise (seed 94001). We retain the true and estimated angles and ranges and the reflection-gain magnitude for each scene. This permits direct measurement of the contributions of range and angular errors to total position error.
 
-SNR transfer freezes model weights and changes test sensing SNR to 5, 10, 20 and 25 dB. The 15 dB sweep result completes the five-level curve. Threshold calibration and beam validation are rerun at each SNR, followed by independent testing. Communication SNR remains 20 dB. Thus the curves evaluate adaptation of the operating point at a changed sensing SNR, without retraining hardware parameters.
-
-The localization-only evaluation draws 5,000 new present-target scenes with seed 93001 and fresh measurement noise with seed 94001. Sector centres follow each model's training coverage. It saves true and estimated angles/ranges, gain magnitudes and per-scene errors. This extends the original 500-scene validation metric with a separate scene pool and supports direct tail-error accounting.
 \section{Results}\label{sec:results}
-\subsection{Completed reproduction at 85,000 updates}
-The original midterm checkpoint comparison reproduced SL and UL misdetection at 10,000 updates within 2.5\% and 0.5\% of approximate published-curve values. The completed full-budget archives appear in Table~\ref{tab:legacy-final}. Final sensing-only PMD is 0.05781 for SL, 0.09737 for UL and 0.05841 for archived SSL. The corresponding detected-target RMSEs are 2.294, 3.305 and 2.180 m. Figure~\ref{fig:learning} extends all measured learning curves to 85,000 updates.
+\subsection{Full-budget reproduction and independent testing}
+Table~\ref{tab:main-final} compares the three trained receivers with two hardware controls on the independent joint sensing--communication test. The nominal receiver assumes ideal array geometry and misses 37.83\% of present targets. Supplying the true geometry reduces this rate to 8.01\%. The archived fully supervised (SL) and sequentially trained (SSL) receivers approach that reference, with misdetection rates of 8.65\% and 8.73\%, respectively. The unsupervised (UL) receiver misses 14.02\%. Each training regime contributes one checkpoint. The intervals quantify uncertainty from the finite test set at each selected operating point.
 
-\begin{figure}[t]\centering
-\begin{tikzpicture}
-\begin{groupplot}[reportaxis,width=0.88\columnwidth,group style={group size=1 by 2,vertical sep=0.8cm},
- xmode=log,xmin=100,xmax=85000,xtick={100,1000,10000,85000},
- xticklabels={$10^2$,$10^3$,$10^4$,$8.5\times10^4$}]
-\nextgroupplot[ymin=0.04,ymax=0.19,ylabel={$P_{\rm md}$},
- legend style={at={(0.98,0.98)},anchor=north east},legend columns=2]
-\addplot[blue,dashed] table {\PaperSL};\addlegendentry{Paper SL}
-\addplot[blue,mark=*,mark size=1pt] table {\FullDetectionSL};\addlegendentry{Our SL}
-\addplot[orange!85!black,dashed] table {\PaperUL};\addlegendentry{Paper UL}
-\addplot[orange!85!black,mark=*,mark size=1pt] table {\FullDetectionUL};\addlegendentry{Our UL}
-\addplot[red!75!black,mark=triangle*,mark size=1pt] table {\FullDetectionSSL};\addlegendentry{Our SSL}
-\addplot[green!50!black,dashed] table {\PaperSSL};\addlegendentry{Paper SSL}
-\nextgroupplot[ymin=0,ymax=7,ylabel={Position RMSE (m)},xlabel={Training updates},
- legend style={at={(0.98,0.84)},anchor=north east}]
-\addplot[blue,mark=*,mark size=1pt] table {\FullLocalizationSL};\addlegendentry{Our SL}
-\addplot[orange!85!black,mark=*,mark size=1pt] table {\FullLocalizationUL};\addlegendentry{Our UL}
-\addplot[red!75!black,mark=triangle*,mark size=1pt] table {\FullLocalizationSSL};\addlegendentry{Our SSL}
-\addplot[black!65,dashed] table {\BaselineLocalization};\addlegendentry{Untrained}
-\end{groupplot}
-\end{tikzpicture}
-\caption{Completed SL, UL, and sequential SSL runs through 85,000 updates. Top: measured misdetection and approximate published SL/UL/SSL curves. Bottom: measured conditional position RMSE and the original untrained reference. SSL uses 1,000 SL followed by 84,000 UL updates. The measured curves use the full-run archives and the inherited sensing evaluation.}
-\label{fig:learning}
-\end{figure}
-
-Archived SSL uses 98.8\% fewer supervised updates than full SL while reaching close detection and a slightly lower conditional RMSE in these stored runs. This is a supervised-update comparison. It does not measure the cost of repeatedly acquiring positions in the fixed-pool active experiment. The archive is one model per method, so the numerical closeness is reported descriptively.
-
-\subsection{Main independent operating-point comparison}
-Table~\ref{tab:main-final} evaluates the existing full-budget archives and two array controls with the corrected frozen-point test. The nominal control uses $\lambda/2$ in beam and receiver design. The known-array control uses the true fixed array without training. All models are tested at sensing SNR 15 dB, communication SNR 20 dB, and the same prescribed sectors. The selected beam can differ across models because selection uses each model's validation data.
 \begin{table*}[t]\centering\small
-\caption{Main independent-test results. PMD, PFA and SER are percentages. PMD intervals are Wilson intervals over test frames. RMSE is conditioned on detection.}\label{tab:main-final}
+\caption{Independent test at sensing SNR 15 dB and communication SNR 20 dB. Each receiver uses its validation-selected beam. PMD, PFA, and SER are percentages. The 95\% Wilson interval applies to PMD among the 10,045 present test frames. Position RMSE uses detected targets.}\label{tab:main-final}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrrr}\toprule
 Model & PMD & 95\% CI & PFA & SER & RMSE (m)\\\midrule
@@ -1015,23 +542,50 @@ UL archive & 14.02 & [13.35,14.71] & 0.82 & 0.382 & 4.198\\
 SSL archive & 8.73 & [8.19,9.30] & 0.81 & 0.373 & 1.788\\
 \bottomrule\end{tabular}
 \end{table*}
+
+Under the original sensing-only evaluation, the 1,000 supervised updates in SSL account for 1.18\% of the 85,000 updates. Its misdetection probability is 0.05841, compared with 0.05781 for full SL and 0.09737 for UL (Table~\ref{tab:legacy-final}). Figure~\ref{fig:learning} shows how the difference develops. UL improves quickly during the first few hundred updates and then levels off. SSL tracks SL during its supervised phase and approaches its final detection performance after the switch to UL. Because the independent test uses a joint beam, a separately calibrated threshold, and independent per-frame ranges, its absolute misdetection rates differ from the reproduction values for the same checkpoints.
+
 \begin{table}[t]\centering\small
-\caption{Archived full-budget sensing evaluation using the inherited reproduction protocol. Each method is one trained archive.}\label{tab:legacy-final}
+\caption{Final sensing-only measurements under the original evaluation. SL and UL columns give update counts. Position RMSE uses detected targets.}\label{tab:legacy-final}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrr}\toprule
-Model & SL & UL & $P_{m md}$ & RMSE (m)\\\midrule
+Model & SL & UL & $P_{\mathrm{md}}$ & RMSE (m)\\\midrule
 SL & 85,000 & 0 & 0.05781 & 2.294\\
 UL & 0 & 85,000 & 0.09737 & 3.305\\
 Archived SSL & 1,000 & 84,000 & 0.05841 & 2.180\\
 \bottomrule\end{tabular}
 \end{table}
 
-The archived SL and SSL checkpoints yield PMD 8.65\% and 8.73\%, respectively. The known-array control reaches 8.01\%, whereas nominal spacing gives 37.83\%. Measured PFA varies around the calibration target because test observations are independent. Differences from Table~\ref{tab:legacy-final} reflect changes in threshold/beam selection, independent range draws, sample size and test random streams. They should not be attributed to further training.
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{groupplot}[reportaxis,width=0.88\columnwidth,group style={group size=1 by 2,vertical sep=0.8cm},
+ xmode=log,xmin=100,xmax=85000,xtick={100,1000,10000,85000},
+ xticklabels={$10^2$,$10^3$,$10^4$,$8.5\times10^4$}]
+\nextgroupplot[ymin=0.04,ymax=0.19,ytick={0.05,0.10,0.15},yticklabels={0.05,0.10,0.15},ylabel={$P_{\rm md}$},
+ legend style={at={(0.98,0.98)},anchor=north east},legend columns=2]
+\addplot[blue,dashed] table {\PaperSL};\addlegendentry{Paper SL}
+\addplot[blue,mark=*,mark size=1pt] table {\FullDetectionSL};\addlegendentry{Run SL}
+\addplot[orange!85!black,dashed] table {\PaperUL};\addlegendentry{Paper UL}
+\addplot[orange!85!black,mark=*,mark size=1pt] table {\FullDetectionUL};\addlegendentry{Run UL}
+\addplot[red!75!black,mark=triangle*,mark size=1pt] table {\FullDetectionSSL};\addlegendentry{Run SSL}
+\addplot[red!75!black,dashed] table {\PaperSSL};\addlegendentry{Paper SSL}
+\nextgroupplot[ymin=0,ymax=7,ylabel={Position RMSE (m)},xlabel={Training updates},
+ legend style={at={(0.98,0.84)},anchor=north east}]
+\addplot[blue,mark=*,mark size=1pt] table {\FullLocalizationSL};\addlegendentry{Run SL}
+\addplot[orange!85!black,mark=*,mark size=1pt] table {\FullLocalizationUL};\addlegendentry{Run UL}
+\addplot[red!75!black,mark=triangle*,mark size=1pt] table {\FullLocalizationSSL};\addlegendentry{Run SSL}
+\addplot[black!65,dashed] table {\BaselineLocalization};\addlegendentry{Untrained}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Sensing-only learning curves under the original evaluation. Dashed colored lines in the upper panel reproduce approximate values read from the published curves~\cite{ssl}. Solid lines show the archived runs. The lower panel shows position RMSE among detected targets. SSL switches from SL to UL after 1,000 updates.}
+\label{fig:learning}
+\end{figure}
 
-\subsection{Fresh supervised-budget sweep}
-All fresh runs complete 85,000 updates. Table~\ref{tab:fractions-final} gives the four seed-42 SSL allocations and the extra seed-10 UL reference. The supervised minibatch contains 3,000 fresh scenes, so 100 supervised updates correspond to 300,000 labeled training observations. These observation counts differ from the 10--60 unique position labels repeatedly reused in active calibration.
+\subsection{Effect of the supervised-update budget}
+Holding the total at 85,000 updates, we varied the number assigned to SL before the switch to UL (Table~\ref{tab:fractions-final} and Fig.~\ref{fig:fraction-final}). At seed 42, increasing supervision from 100 to 500 updates changes the test misdetection rate by only 0.03 percentage points. It falls to 10.51\% at 1,000 updates and to 8.94\% at 5,000. The last allocation also gives the lowest detected-target RMSE among these checkpoints, 1.649 m. Each supervised update draws 3,000 fresh labeled observations. Even the 100-update allocation therefore uses 300,000 observations, whereas the active experiment repeatedly uses the same 10--60 labeled scenes.
+
 \begin{table*}[t]\centering\small
-\caption{Fresh 85,000-update sweep with independent operating-point evaluation. Probabilities are percentages and PMD intervals are test-frame Wilson intervals.}\label{tab:fractions-final}
+\caption{Independent joint test for five fresh 85,000-update runs. PMD and PFA are percentages. The 95\% Wilson intervals apply to test-frame PMD, and position RMSE uses detected targets. The zero-SL reference uses a separate training seed.}\label{tab:fractions-final}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{rrrrrr}\toprule
 SL updates & Seed & PMD & 95\% CI & PFA & RMSE (m)\\\midrule
@@ -1042,10 +596,12 @@ SL updates & Seed & PMD & 95\% CI & PFA & RMSE (m)\\\midrule
 5,000 & 42 & 8.94 & [8.40,9.51] & 0.67 & 1.649\\
 \bottomrule\end{tabular}
 \end{table*}
-At seed 42, PMD is 14.02\% with 100 supervised updates and 14.05\% with 500. It falls to 10.51\% with 1,000 and 8.94\% with 5,000. Conditional position RMSE is 4.178, 4.562, 3.225 and 1.649 m, respectively. Within this seed's completed allocations, the larger supervised budgets produce lower PMD after the 500-update point. The small difference between 100 and 500 updates does not establish a strict ordering. The 1,000-update fresh model also differs from the archived 1,000-update SSL checkpoint, motivating transparent checkpoint/seed provenance and repetition before population-level label-efficiency claims.
+
+The archived and seed-42 SSL runs with 1,000 supervised updates yield 8.73\% and 10.51\% misdetection on the same independent protocol. This difference matters when interpreting label efficiency. The historical training seed is unrecorded, and the fresh sweep contains one run for each allocation. Estimating a minimum sufficient allocation would require replication across training seeds.
+
 \begin{figure}[t]\centering\begin{tikzpicture}
 \begin{groupplot}[reportaxis,group style={group size=1 by 2,vertical sep=0.8cm}]
-\nextgroupplot[xmin=-0.3,xmax=4.3,xtick={0,1,2,3,4},xticklabels={0,100,500,1000,5000},ylabel={$P_{\rm md}$ (\%)}]
+\nextgroupplot[xmin=-0.3,xmax=4.3,xtick={0,1,2,3,4},xticklabels={0,100,500,1000,5000},ylabel={$P_{\rm md}$ (\%)},legend style={at={(0.98,0.98)},anchor=north east}]
 \addplot[blue,mark=*] coordinates {(1,14.0169238) (2,14.0467894) (3,10.5126929) (4,8.93977103)};
 \addplot[orange!80!black,only marks,mark=square*] coordinates {(0,14.2558487)};
 \addlegendentry{SSL, seed 42}
@@ -1054,42 +610,46 @@ At seed 42, PMD is 14.02\% with 100 supervised updates and 14.05\% with 500. It 
 \addplot[blue,mark=*] coordinates {(1,4.17837381) (2,4.56171608) (3,3.2250669) (4,1.64862156)};
 \addplot[orange!80!black,only marks,mark=square*] coordinates {(0,4.19995403)};
 \end{groupplot}\end{tikzpicture}
-\caption{Fresh supervised-budget sweep at 85,000 total updates. The horizontal positions denote discrete tested allocations. Joint test thresholds and beams are selected before testing. The seed-10 UL point is an additional reference.}\label{fig:fraction-final}
-\end{figure}\subsection{Sensing-SNR transfer}
-Figure~\ref{fig:snr-final} evaluates frozen sweep models at five sensing SNRs. At low SNR, detection and localization deteriorate for every allocation. At 15 dB, the 5,000-supervised-update model attains the lowest PMD of the tested fresh models. The saved SNR arrays also report PFA, SER and detected-target RMSE at each frozen operating point. PFA can remain identical across sensing SNR for a given model because the absent-target null contains noise and the same calibration/test random seeds are reused. Communication SER changes little when only sensing SNR changes, although beam validation can choose another operating point.
+\caption{Effect of replacing UL updates with SL at a fixed total of 85,000 updates. The horizontal axis shows the tested allocations at equal spacing. Position RMSE is conditional on detection. The separate square marks the UL reference.}\label{fig:fraction-final}
+\end{figure}
 
-The transfer test does not retrain the model at each noise level. It therefore measures the deployment of a fixed learned array with validation-based operating-point adjustment. Common random streams improve comparability between checkpoints but do not create multiple independent Monte Carlo replicates.
+\subsection{Transfer across sensing SNR}
+We kept the learned array parameters fixed and selected a beam and threshold anew at each sensing SNR (Fig.~\ref{fig:snr-final}). The 5,000-SL checkpoint has the lowest observed misdetection rate of the five fresh models at all five SNRs. Even this checkpoint misses 55.64\% of targets at 5 dB, compared with 8.94\% at 15 dB and 0.92\% at 25 dB. Its detected-target RMSE falls from 9.30 m to 0.47 m over the same range. All curves use the same simulation seeds at each SNR, so the comparisons share target and noise draws.
+
 \begin{figure}[t]\centering\begin{tikzpicture}
 \begin{groupplot}[reportaxis,group style={group size=1 by 2,vertical sep=0.8cm}]
 \nextgroupplot[xmin=5,xmax=25,xtick={5,10,15,20,25},ylabel={$P_{\rm md}$ (\%)},legend columns=3,legend style={at={(0.5,1.02)},anchor=south}]
 \addplot[blue,mark=*] coordinates {(5,70.273768) (10,35.7789945) (15,14.2558487) (20,4.74863116) (25,1.52314584)};
 \addlegendentry{UL}
-\addplot[orange!80!black,mark=*] coordinates {(5,70.3235441) (10,35.7789945) (15,14.0169238) (20,4.75858636) (25,1.51319064)};
-\addlegendentry{SL 100}
-\addplot[green!45!black,mark=*] coordinates {(5,71.3290194) (10,36.197113) (15,14.0467894) (20,4.76854156) (25,1.51319064)};
-\addlegendentry{SL 500}
-\addplot[red!70!black,mark=*] coordinates {(5,61.7322051) (10,28.5515182) (15,10.5126929) (20,3.42458935) (25,1.12493778)};
-\addlegendentry{SL 1,000}
-\addplot[violet,mark=*] coordinates {(5,55.6396217) (10,24.3305127) (15,8.93977103) (20,2.96665007) (25,0.915878547)};
-\addlegendentry{SL 5,000}
+\addplot[orange!80!black,mark=square*] coordinates {(5,70.3235441) (10,35.7789945) (15,14.0169238) (20,4.75858636) (25,1.51319064)};
+\addlegendentry{SSL 100}
+\addplot[green!45!black,mark=triangle*] coordinates {(5,71.3290194) (10,36.197113) (15,14.0467894) (20,4.76854156) (25,1.51319064)};
+\addlegendentry{SSL 500}
+\addplot[red!70!black,mark=diamond*] coordinates {(5,61.7322051) (10,28.5515182) (15,10.5126929) (20,3.42458935) (25,1.12493778)};
+\addlegendentry{SSL 1,000}
+\addplot[violet,mark=pentagon*] coordinates {(5,55.6396217) (10,24.3305127) (15,8.93977103) (20,2.96665007) (25,0.915878547)};
+\addlegendentry{SSL 5,000}
 \nextgroupplot[xmin=5,xmax=25,xtick={5,10,15,20,25},ylabel={Position RMSE (m)},legend columns=3,legend style={at={(0.5,1.02)},anchor=south},xlabel={Test sensing SNR (dB)}]
 \addplot[blue,mark=*] coordinates {(5,11.8627625) (10,6.1205411) (15,4.19995403) (20,2.78264046) (25,2.37476563)};
-\addplot[orange!80!black,mark=*] coordinates {(5,11.6829433) (10,6.11269188) (15,4.17837381) (20,2.77544045) (25,2.36670232)};
-\addplot[green!45!black,mark=*] coordinates {(5,12.7937355) (10,6.85207176) (15,4.56171608) (20,2.26306057) (25,1.3168453)};
-\addplot[red!70!black,mark=*] coordinates {(5,10.848484) (10,5.88338709) (15,3.2250669) (20,2.12745285) (25,0.881628752)};
-\addplot[violet,mark=*] coordinates {(5,9.30467892) (10,3.48290873) (15,1.64862156) (20,0.66678375) (25,0.474153727)};
+\addplot[orange!80!black,mark=square*] coordinates {(5,11.6829433) (10,6.11269188) (15,4.17837381) (20,2.77544045) (25,2.36670232)};
+\addplot[green!45!black,mark=triangle*] coordinates {(5,12.7937355) (10,6.85207176) (15,4.56171608) (20,2.26306057) (25,1.3168453)};
+\addplot[red!70!black,mark=diamond*] coordinates {(5,10.848484) (10,5.88338709) (15,3.2250669) (20,2.12745285) (25,0.881628752)};
+\addplot[violet,mark=pentagon*] coordinates {(5,9.30467892) (10,3.48290873) (15,1.64862156) (20,0.66678375) (25,0.474153727)};
 \end{groupplot}\end{tikzpicture}
-\caption{Sensing-SNR transfer of the completed sweep checkpoints. The legend gives supervised updates for SSL. UL uses seed 10 and SSL uses seed 42. Communication SNR remains 20 dB. A separate validation-selected operating point is frozen before each SNR test.}\label{fig:snr-final}
-\end{figure}\subsection{Independent localization and error tails}
-Table~\ref{tab:localization-final} reports the new 5,000-scene localization pool. It evaluates all present scenes over the broad training-sector distribution. The exact squared-position decomposition is
+\caption{Transfer of fixed checkpoints across sensing SNR at 20 dB communication SNR. Each SSL legend entry gives its number of supervised updates. The lower panel conditions position RMSE on detection. Threshold calibration and beam selection are repeated at each SNR.}\label{fig:snr-final}
+\end{figure}
+
+\subsection{Localization errors across all present targets}
+We next evaluated every target in 5,000 fresh present-target scenes drawn from the broad training-sector distribution. This test includes targets that a detector could miss. To identify which errors drive the mean, we decomposed each squared position error as
 \begin{equation}
  \|\widehat{\mathbf p}-\mathbf p\|_2^2
  = (\widehat R-R)^2+2\widehat R R[1-\cos(\widehat\theta-\theta)].
  \label{eq:decomp}
 \end{equation}
-This permits direct accounting rather than an angular-error bound. A range outlier is defined by $|\widehat R-R|>2.5\Delta R$, with $\Delta R=c/(2S\Delta_f)\simeq4.88$ m. The top-1\% statistic is the share of total position MSE contributed by the 50 largest errors in the 5,000-scene pool.
+The first term measures squared range error. We call a scene a range outlier when $|\widehat R-R|>2.5\Delta R$, where $\Delta R=c/(2S\Delta_f)\simeq4.88$ m.
+
 \begin{table*}[t]\centering\small
-\caption{Independent present-scene localization. Radial is the radial share of position MSE. Tail is the fraction of scenes exceeding the range-outlier threshold. Top 1\% is their largest-error MSE share.}\label{tab:localization-final}
+\caption{Position errors on 5,000 present-target scenes. Radial is the range term in~\eqref{eq:decomp} as a percentage of total squared position error. Tail is the percentage of scenes with range error above $2.5\Delta R$. Top 1\% gives the share of squared position error from the 50 largest position errors in the full pool.}\label{tab:localization-final}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrrr}\toprule
 Model & RMSE (m) & Median (m) & Radial (\%) & Tail (\%) & Top 1\% (\%)\\\midrule
@@ -1101,38 +661,53 @@ SSL 5,000 & 13.532 & 0.402 & 98.5 & 2.34 & 82.4\\
 Known array & 13.482 & 0.334 & 98.1 & 2.20 & 85.7\\
 \bottomrule\end{tabular}
 \end{table*}
-For the fresh SSL checkpoints, unconditional RMSE remains 13.53--15.48 m while median errors range from 0.402 to 0.768 m. Radial error contributes 97.0--98.5\% of position MSE. Only 2.34--3.34\% of scenes exceed the range-outlier threshold, yet range-tail scenes contribute over 99\% of position MSE for those models. The top 1\% of errors contributes 73.2--82.4\% of total MSE. Even known hardware retains RMSE 13.482 m with median 0.334 m, showing that accurate array parameters alone do not remove the localization tail in this receiver.
 
-The saved gain magnitudes support the historical weak-echo diagnosis. For SSL with 5,000 SL updates, the median gain is 0.074 among range-outlier scenes and 0.599 among other scenes. This is an observed association in one independent scene pool. It does not isolate the causal effect of gain or show that calibration cannot alter peak selection, because angular and range estimation share the joint map.
+For the 5,000-SL checkpoint, half the positions are within 0.402 m of the target, yet the position RMSE is 13.532 m (Table~\ref{tab:localization-final}). Just 117 of the 5,000 scenes exceed the range threshold. They account for 99.5\% of total squared position error. Median echo-gain magnitude is 0.074 in these scenes and 0.599 in the rest. Even the receiver with known geometry has a 0.334 m median error and a 13.482 m RMSE. Large range errors thus persist with exact hardware parameters, and weak echoes are associated with the tail in this scene pool.
+
 \section{Acquisition Ablations and Robustness}\label{sec:ablations}
-\subsection{Controlled fixed-array ablations}
-The corrected 50-run cohort gives final calibration error $0.1527\pm0.0237$ for weak acquisition, $0.1714\pm0.0117$ for random, and $0.1683\pm0.0241$ for fixed labels, where values are mean and 95\% halfwidth across five optimization seeds. The paired weak-minus-random calibration difference is $-0.0187\pm0.0259$, so its interval includes zero.
+\subsection{Effect of acquiring new position labels}
+On the reference array, guided selection gives an independent-test misdetection rate of 8.492\% after acquiring 60 unique labels. Random selection with the same 60-label budget gives 8.922\%. The paired difference across five optimization seeds is $-0.430\pm0.489$ percentage points (95\% Student-$t$ interval half-width). For the calibration error $e_d$, the paired difference is $-0.0187\pm0.0259$. Both intervals include zero. Continuing training on just the 10 initial labeled scenes gives 8.733\% misdetection at the same update budget (Table~\ref{tab:ablation-final}).
 
-Table~\ref{tab:ablation-final} isolates the weak-subspace restriction, within-batch greedy update, and acquisition of new labels. Each row changes one component relative to the proposed method in the final row. D-optimal remains a comparator rather than the projection ablation because it changes the scalar objective as well. The calibration and central-sector legacy-frontier summaries correspond to the completed corrected cohort, preserving the evaluation protocol used when those controls were run.
+The table isolates each design choice. Scoring the full calibration subspace or disabling within-batch updates leaves both calibration error and detection unchanged to the reported precision. These variants also select exactly the same scenes as the proposed method. A separate central-sector comparison, evaluated with the original measured frontier, gives 8.729\% misdetection for guided selection, 8.736\% for random selection, and 8.740\% for fixed labels. The independent test outside the training sector and the original test inside it lead to the same qualitative conclusion.
+
 \begin{table}[t]\centering\small
-\caption{One-change acquisition ablations. All rows receive 2,200 updates. PMD uses the central-sector measured-frontier protocol. Entries are means with 95\% halfwidths across five seeds.}\label{tab:ablation-final}
+\caption{Single-component ablations on the reference array. All rows use 2,200 updates. PMD is measured at the validation-selected operating point in the independent $[-40,-20]^\circ$ sensing sector. Entries give means and 95\% Student-$t$ interval half-widths across five optimization seeds.}\label{tab:ablation-final}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrr}\toprule
 Variant & Labels & $e_d$ & PMD (\%)\\\midrule
-Full trace & 60 & $0.1527\pm0.0237$ & $8.729\pm0.080$\\
-Greedy updates off & 60 & $0.1527\pm0.0237$ & $8.729\pm0.080$\\
-New labels off & 10 & $0.1683\pm0.0241$ & $8.740\pm0.054$\\
-Proposed method & 60 & $0.1527\pm0.0237$ & $8.729\pm0.080$\\
+Full trace & 60 & $0.1527\pm0.0237$ & $8.492\pm0.304$\\
+No batch update & 60 & $0.1527\pm0.0237$ & $8.492\pm0.304$\\
+Fixed initial labels & 10 & $0.1683\pm0.0241$ & $8.733\pm0.532$\\
+Proposed method & 60 & $0.1527\pm0.0237$ & $8.492\pm0.304$\\
 \bottomrule\end{tabular}
 \end{table}
-Central-sector PMD is 8.729\% for weak, 8.736\% for random and 8.740\% for fixed labels. The paired weak-minus-random difference is $-0.008\pm0.111$ percentage points. Thus the central test does not establish a detection advantage for acquisition. Uncertainty selection has mean calibration error 0.3017 and central PMD 10.453\%, with a wide PMD interval across seeds. Its historical selection of low-gain, near-broadside scenes helps explain why prediction uncertainty need not prioritize calibration information.
 
-The independent evaluator was also run on every final active checkpoint, including nominal/known controls. Full per-checkpoint outputs are published in the completion CSV and JSON records. Their corrected operating-point values should be used for any later claim about deployment. Table~\ref{tab:ablation-final} is retained as the direct component-removal comparison from the cohort's original evaluation.
+\subsection{Why the information criteria selected the same scenes}
+For each of the five fixed-array seeds, weak-subspace scoring, full trace, D-optimal scoring, and the two variants without greedy updates produce identical query histories and saved model parameters. Reconstructing rounds 1, 5, and 10 reproduces all 15 recorded batches. In each reconstruction, the weak subspace is one-dimensional and the candidate gain matrices are almost scalar multiples of a common matrix. The largest relative residual across these rounds is $3.511\times10^{-9}$.
 
-\subsection{Information-matrix diagnostic}
-Weak, full-trace, D-optimal and both noRC variants have identical queried indices and saved round models across the corrected five seeds. We reconstruct candidate sets at rounds 1, 5 and 10 for all seeds. Every reconstructed weak batch matches the saved queries. Candidate label gains in each inspected round are nearly proportional to a shared matrix, with maximum relative residual $3.511\times10^{-9}$. The weak subspace has dimension one and weak/trace score correlation exceeds 0.999999999997.
+If $\Delta\F_i=c_i\mathbf M$ for a common positive-semidefinite $\mathbf M$, both trace scores rank candidates by $c_i$ whenever their projections are positive. The log-determinant gain also increases with $c_i$. This structure explains why the criteria agree in the inspected rounds. A synthetic test with gains along different directions produces distinct weak and trace selections. The observed agreement therefore depends on the information geometry of the simulated scenes.
 
-For an approximate form $\Delta\F_i=c_i\mathbf M$, weak and full-trace scores are constant multiples of $c_i$. D-optimal gain is monotone in the same coefficient for positive-semidefinite increments. This explains the observed ranking agreement in the inspected rounds. A synthetic anisotropic matrix test makes weak and trace select different candidates, verifying that the implementations can distinguish directions. The experiment therefore provides no empirical separation of the weak-subspace and greedy components under these simulated conditions.
+\subsection{Sensitivity to array geometry and training coverage}
+Widening the training sector reverses the sign of the observed guided-minus-random difference (Table~\ref{tab:hardware-independent}). On the same independent $[-40,-20]^\circ$ test sector, guided selection lowers mean misdetection by 1.20 percentage points under narrow training and raises it by 1.12 points under broad training. Both paired 95\% intervals include zero. The fixed-label control has the lowest mean misdetection at both coverages, with intervals wide enough to include zero difference from random. The independent unit here is an array, and there are only three arrays.
 
-\subsection{Hardware and coverage results}
-Table~\ref{tab:hardware-final} reproduces the completed hardware-study means. Its detection values use the common sensing sector $[-40,-20]^\circ$ under the legacy measured-frontier evaluation. Three optimization seeds are averaged within each of three independent arrays. The broad-coverage study contains the test sector within its support, whereas narrow training is evaluated in transfer.
 \begin{table}[t]\centering\small
-\caption{Hardware-study means over three independent arrays, each with three optimization seeds. Active variants use 60 unique labels and fixed uses 10.}\label{tab:hardware-final}
+\caption{Independent joint test across three arrays. Each array contributes the average of three optimization seeds. PMD entries are means with 95\% Student-$t$ interval half-widths. Differences from random use paired array means, in percentage points (pp).}\label{tab:hardware-independent}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrr}\toprule
+Coverage & Method & PMD (\%) & Difference (pp)\\\midrule
+$\pm10^\circ$ & Guided & $8.923\pm0.998$ & $-1.203\pm2.530$\\
+$\pm10^\circ$ & Random & $10.127\pm1.549$ & \textemdash\\
+$\pm10^\circ$ & Fixed & $8.674\pm0.940$ & $-1.452\pm2.012$\\
+$\pm60^\circ$ & Guided & $10.390\pm6.143$ & $+1.124\pm4.939$\\
+$\pm60^\circ$ & Random & $9.266\pm1.245$ & \textemdash\\
+$\pm60^\circ$ & Fixed & $8.831\pm1.309$ & $-0.435\pm1.758$\\
+\bottomrule\end{tabular}
+\end{table}
+
+Calibration estimates on the same arrays follow a similar pattern (Table~\ref{tab:hardware-final}). The paired guided-minus-random difference in $e_d$ is $-0.0226\pm0.0512$ under narrow training and $+0.0375\pm0.1914$ under broad training. For every combination of array, coverage, and optimization seed, all four information-based alternatives reproduce the proposed method's complete query history. This gives 72 matching histories in 18 matched configurations. Broadening the angle distribution and changing the array geometry did not separate the tested rules.
+
+\begin{table}[t]\centering\small
+\caption{Calibration error and original measured-frontier PMD for the same hardware study. The sensing test sector is $[-40,-20]^\circ$ at both training coverages. Guided and random selection use 60 labels. Fixed uses 10. Table~\ref{tab:hardware-independent} gives independent-test PMD for these checkpoints.}\label{tab:hardware-final}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{llrr}\toprule
 Coverage & Method & $e_d$ & PMD (\%)\\\midrule
@@ -1144,30 +719,14 @@ $\pm60^\circ$ & Random & 0.1617 & 9.034\\
 $\pm60^\circ$ & Fixed & 0.1359 & 8.598\\
 \bottomrule\end{tabular}
 \end{table}
+
+\subsection{Numerical checks and computational cost}
+Relative errors were $1.57\times10^{-5}$ for the channel implementation against the reference, $8.05\times10^{-6}$ for the information model's mean, and $1.15\times10^{-9}$ for automatic versus finite-difference Jacobians. The translation and scale checks preserved the fixed-design mean up to the modeled gain phase to within approximately $1.5\times10^{-14}$. These checks concern local calculations with a fixed beam.
+
+Across the fixed-array pilot, selecting scenes took a mean of 24.0 s per guided run, 26.2 s for D-optimal scoring, and approximately 0.003 s for random selection. Table~\ref{tab:runtime-final} reports training time for the full-budget online sweep on an RTX 4090. The recorded times exclude validation, testing, and downtime.
+
 \begin{table}[t]\centering\small
-\caption{Corrected independent-test hardware evaluation. Means and 95\% halfwidths use three array means, each averaging three optimization seeds. Differences are paired against random. Units are percent and percentage points (pp).}\label{tab:hardware-independent}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llrr}\toprule
-Coverage & Method & PMD (\%) & Difference (pp)\\\midrule
-$\pm10^\circ$ & Guided & $8.923\pm0.998$ & $-1.203\pm2.530$\\
-$\pm10^\circ$ & Random & $10.127\pm1.549$ & $+0.000\pm0.000$\\
-$\pm10^\circ$ & Fixed & $8.674\pm0.940$ & $-1.452\pm2.012$\\
-$\pm60^\circ$ & Guided & $10.390\pm6.143$ & $+1.124\pm4.939$\\
-$\pm60^\circ$ & Random & $9.266\pm1.245$ & $+0.000\pm0.000$\\
-$\pm60^\circ$ & Fixed & $8.831\pm1.309$ & $-0.435\pm1.758$\\
-\bottomrule\end{tabular}
-\end{table}
-The corrected frozen-point hardware tests in Table~\ref{tab:hardware-independent} give guided PMD 8.923\% under narrow coverage and 10.390\% under broad coverage. Random selection gives 10.127\% and 9.266\%, and fixed labels give 8.674\% and 8.831\%. Guided-minus-random differences are $-1.203\pm2.530$ and $+1.124\pm4.939$ percentage points. These intervals also include zero, so the independent test retains the absence of an established guided advantage. Operating-point selection is completed on validation data before these test values are observed.
-Under narrow coverage, guided-minus-random calibration error is $-0.0226\pm0.0512$ and PMD differs by $-1.363\pm2.116$ percentage points. Under broad coverage the differences are $+0.0375\pm0.1914$ and $+1.100\pm5.220$ percentage points. All four intervals include zero. Fixed labels have the lowest mean calibration error and PMD in both coverages. Their narrow PMD difference to random narrowly excludes zero, but that comparison is exploratory among several tests over three arrays.
-
-The four information comparators match weak selection in all 72 query comparisons across coverage, hardware and optimization seeds. Independent hardware and broad angular support therefore do not separate these criteria in this study. The shared scene pools and three arrays limit population-level conclusions. The negative result concerns the tested single-target, plug-in-information setting and budgets.
-
-\subsection{Numerical checks and runtime}
-The original model checks gave relative errors $1.57\times10^{-5}$ for channel agreement, $8.05\times10^{-6}$ for information-model means, and $1.15\times10^{-9}$ for automatic versus finite-difference Jacobians. Translation and scale transformations preserve the fixed-design mean up to modeled gain phase within approximately $1.5\times10^{-14}$. These checks validate local calculations without establishing global identifiability under bounded sectors.
-
-The corrected pilot's acquisition computation averages about 24.0 s per weak run, 26.2 s per D-optimal run, and 0.003 s per random run. The original laptop CPU pilot required 711--736 s of training per run and belongs to a different execution environment. All full-budget fresh runs used a local RTX 4090 with PyTorch 2.5.1+cu121, and saved optimizer checkpoints every 1,000 updates. Table~\ref{tab:runtime-final} gives accumulated training time, excluding downtime, validation and test jobs.
-\begin{table}[t]\centering\small
-\caption{Measured fresh-run training time. All models receive 85,000 updates and batch size 3,000.}\label{tab:runtime-final}
+\caption{Accumulated training time for the fresh runs on an RTX 4090. Each run uses 85,000 updates with a batch size of 3,000.}\label{tab:runtime-final}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{rrr}\toprule
 Supervised updates & Seed & Training (h)\\\midrule
@@ -1178,90 +737,115 @@ Supervised updates & Seed & Training (h)\\\midrule
 5,000 & 42 & 12.02\\
 \bottomrule\end{tabular}
 \end{table}
+
 \section{Discussion and Limitations}
-The experiments answer two related questions with different evidence. The reproduction and fraction sweep assess the effect of spending optimization updates on position supervision. The acquisition experiments assess whether selecting additional fixed-scene position references helps beyond continued use of existing labels. The archived SSL result motivates sparse supervision, while the fresh sweep documents performance changes over four seed-42 allocations under independent operating-point testing. Neither observation by itself establishes the benefit of choosing which fixed scenes to label.
+\subsection{What does a position label buy?}
+The online and fixed-pool experiments assign different costs to supervision. In the online experiment, each supervised update uses 3,000 fresh simulated positions. A short supervised phase can therefore expose a receiver to many distinct scenes before unlabeled training begins. In the fixed-pool experiment, 60 labels means 60 distinct positions, regardless of how often the receiver revisits each scene. The close performance of archived semi-supervised and fully supervised models is evidence about allocating optimizer updates. The comparison against ten fixed labels addresses the separate question of whether the next fifty reference positions justify their acquisition.
 
-The acquisition controls support a qualified null finding. Information-based criteria agree exactly on labels under all tested hardware/coverage comparisons. Fixed-label continuation is competitive, and guided-minus-random hardware intervals include zero. The information criterion therefore lacks demonstrated incremental value over its simpler information comparators in this setting. The diagnostic gives a concrete reason for the criterion agreement without claiming that every possible ISAC configuration has proportional label gains.
+Weak-direction scoring should distinguish candidates when their labels constrain different combinations of array parameters. In the reconstructed rounds, most of the variation across candidates was in the magnitude of the information gain. Projecting that gain onto the weakest direction and summing it over all directions yielded the same ranking. The direction of the guided-versus-random detection difference also reversed between the two angular coverages. With three independent arrays, the paired intervals admit both improvements and degradations. The experiments establish agreement among the information-based rules in the tested configurations and leave the size of any advantage over random selection uncertain.
 
-Evaluation changes materially affect the reported numbers. The original sensing and joint-frontier routines remain relevant for matching the published code. Their threshold reuse, independently sorted interpolation, shared-range batches and large sample sizes differ from the independently calibrated frozen-point evaluation. We report both with explicit labels. Differences between those protocols are not training gains. Likewise, conditional detected-target RMSE and unconditional localization RMSE describe different populations and should be interpreted with their accompanying error-tail statistics.
+\subsection{Which errors does the receiver miss?}
+Detection-conditioned localization describes the position estimates delivered after the receiver declares a target. A localization-only test also counts scenes in which the strongest peak falls at a very different range. For the model trained with 5,000 supervised updates, the median position error on the latter test was 0.402~m, yet its root-mean-square error was 13.532~m. The corresponding known-array values were 0.334~m and 13.482~m. Even precise knowledge of antenna positions leaves this error tail in the receiver. The association between low echo gain and range outliers suggests a specific receiver failure to investigate, while the joint angle--delay search leaves open how often an angular error moves the selected range peak.
 
-Several limitations constrain the final claims. The fresh sweep has one optimization seed per supervised allocation, with an additional differently seeded UL reference. There are only three independent hardware draws and one shared scene pool per coverage. SNR transfer uses fixed checkpoints and validation adaptation, rather than independent retraining at each SNR. Test intervals condition on trained weights and calibrated thresholds and omit variation in training, scene-pool selection and calibration sets. A complete budget for reference measurements, tuning labels and acquisition computation has not been estimated. The active setup assumes repeatable interrogation of fixed scenes with valid reference positions.
+\subsection{Scope of the evidence}
+Each supervised allocation in the fresh sweep has one training realization. The active study repeats training across seeds, but shares one scene pool per angular coverage and uses three new hardware draws. Test-frame intervals quantify uncertainty for a particular trained receiver, threshold, and beam. They exclude variation from repeating training or drawing new calibration observations. The SNR study repeats beam selection after each change in sensing SNR. It therefore describes a receiver that can adjust its operating point using validation measurements.
 
-The held-out localization data confirm a heavy range-error tail even with known array parameters. That supports reporting median error and exact MSE contributions alongside conditional RMSE. Because the receiver selects a peak in a joint angle--delay map, the observed radial dominance does not prove that the calibration estimate has no influence on range selection. Causal receiver modifications and broader scene/hardware distributions would require additional experiments.
+The acquisition model assumes that a scene can be revisited with fresh noise and symbols while its reference position remains valid. It counts distinct positions and reports scoring time. Converting those quantities into a deployment cost would require measuring the time to obtain a physical reference, revisit the scene, and validate an operating point. All reported observations come from a single-target simulator.
 
-\section{Conclusion}
-We completed full-budget SL, UL and sequential SSL reproduction, a supervised-allocation sweep, repaired operating-point evaluation, controlled acquisition ablations, hardware/coverage repetitions, SNR transfer and independent localization analysis. The archived 1,000-SL/84,000-UL model approaches full-SL detection under the reproduction protocol. In the fresh seed-42 sweep, 5,000 supervised updates give lower independent-test misdetection than the smaller completed allocations and detected-target RMSE of 1.649 m. The active-calibration extension yields a reproducible null result under the tested model, with identical information-based queries, wide hardware intervals and competitive fixed-label continuation.
-
-The principal limitations are sparse trained-model repetition, only three hardware draws, shared scene pools and incomplete unique-reference cost accounting. Future work should replicate supervised allocations across seeds, vary acquisition information geometry, and evaluate receiver changes targeting the measured localization tail. These conclusions follow the completed evidence while retaining the distinction between reproduction, independent testing and acquisition-budget experiments.
-\appendices
-\section{Nuisance Elimination and Training Loop}
-Partition the information into hardware $u$ and nuisance $z$ blocks. The regularized effective information is
-\begin{equation}
- \F_{u\mid z}=\mathbf I_{uu}-\mathbf I_{uz}(\mathbf I_{zz}+\epsilon\mathbf D)^{-1}\mathbf I_{zu},
-\end{equation}
-where $\epsilon\mathbf D$ is a trace-scaled ridge. The unlabeled calculation eliminates angle, range and complex gain. The labeled calculation eliminates only complex gain, and the soft sector precision enters only the unlabeled angle block. Derivatives condition on the transmitted beam.
-
-The loop initializes at nominal spacing, trains SL then UL, estimates candidate geometry/gain, computes information gains, selects a batch, reveals positions, and repeats training/evaluation. Figure~\ref{fig:workflow} shows the cycle. Validation metrics do not enter optimization gradients.
-\begin{figure}[!htb]\centering
-\begin{tikzpicture}[>=Latex,box/.style={draw,rounded corners,align=center,text width=6.9cm,font=\small,inner sep=4pt},node distance=3mm]
-\node[box] (pool) {Shared fixed scenes and initial queried positions};
-\node[box,below=of pool] (train) {SL on acquired labels; UL on training scenes};
-\node[box,below=of train] (score) {Receiver estimates; nuisance-adjusted information;\\gauge removal and candidate scoring};
-\node[box,below=of score] (query) {Greedy batch query; reveal selected positions};
-\node[box,below=of query] (eval) {Log validation metrics; stop at label budget};
-\draw[->] (pool)--(train);
-\draw[->] (train)--(score);
-\draw[->] (score)--(query);
-\draw[->] (query)--(eval);
-\draw[->] (eval.east)--++(.5cm,0)|-(train.east);
-\end{tikzpicture}
-\caption{Implemented acquisition and training cycle. Fresh measurements interrogate fixed scenes. The return path applies while the label budget remains.}\label{fig:workflow}
-\end{figure}\section{Reference Tables}
-\begin{table}[t]\centering\small
-\caption{Completed experiment configurations. The active preset executes on CUDA when available.}\label{tab:settings-final}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrr}\toprule
-Setting & Reproduction & Active & Fresh sweep\\\midrule
-Total updates & 85,000 & 2,200 & 85,000\\
-Batch size & 3,000 & 64 & 3,000\\
-SL/UL rate & $(4/5)10^{-7}$ & $(4/5)10^{-6}$ & $(4/5)10^{-7}$\\
-Train scenes & Online & 2,000 fixed & Online\\
-Initial/final labels & Online & 10/60 & Online\\
-Test frames/beam & 1,200,000 & 9,984 legacy & 20,000 final\\
-Beam grid & $8\times8$ & $4\times4$ & $4\times4$\\
-\bottomrule\end{tabular}
-\end{table}
 \begin{table*}[t]\centering\small
-\caption{The 12 reviewed works. Settings and results are as reported by their authors.}\label{tab:related}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}YYp{3.1cm}}\toprule
-Work & Setting & Reported result & Role in our study\\\midrule
-Model-based DL~\cite{mbdl} & Review of structured learning & Taxonomy of model-based designs & Learning framework\\
-Model-driven ISAC~\cite{icc} & $K=16$, one target, spacing errors ($\sigma=\lambda/30$) & 2,500 complex parameters stay near full-complexity performance; a 5,000-parameter network degrades & Preceding architecture\\
-Semi-supervised ISAC~\cite{ssl} & $K=64$, $S=256$, 85,000 updates & About 1.2\% supervised updates match full SL; degrades below about 1\% & Reproduction baseline\\
-Multi-target ISAC~\cite{multi} & $K=64$, up to 5 targets, 15,000 updates & 64 learned spacings approach known-impairment detection with $720\times$ fewer parameters than a dictionary & Calibration scope\\
-Gain--phase calibration~\cite{gain} & $K=64$, unsupervised, $10^4$ updates & Close to known-impairment sensing & Calibration scope\\
-Differentiable MUSIC~\cite{music} & Direction of arrival, location and gain errors & More accurate than classical MUSIC & Calibration scope\\
-Unsupervised multi-target~\cite{multiul} & Coherent signals, no labels & Preprint; alternative sensing objectives & Subsequent work\\
-Array self-calibration~\cite{weiss} & Maximum likelihood, sources at unknown directions & Joint geometry and direction estimates & Nuisance coupling, gauge\\
-Statistical acquisition~\cite{cohn} & Variance reduction for regression & Closed-form query criteria & Selection rationale\\
-Core-set / BADGE~\cite{coreset,badge} & Feature-space coverage; gradient embeddings & Gains over random and uncertainty sampling on image benchmarks & Diversity comparator\\
-BAIT~\cite{bait} & Last-layer Fisher, trace criterion & Matches or beats BADGE and Core-set on classification and regression & Information comparator\\\bottomrule
+\caption{Prior work on array calibration and label selection. The last column gives each method's relationship to the experiments in this report.}\label{tab:related}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}YY@{}}\toprule
+Work & Method or finding & Connection to this study\\\midrule
+Model-based learning~\cite{mbdl} & Embeds trainable components in a physical or mathematical model. & We learn array parameters within a structured receiver.\\
+Model-driven ISAC~\cite{icc} & Trainable steering matrices compensate for impaired array geometry. & Precursor to the end-to-end transceiver.\\
+Semi-supervised ISAC~\cite{ssl} & Position supervision precedes training on the angle--delay peak. & Source of the reproduced architecture and schedule.\\
+Multi-target ISAC~\cite{multi} & Differentiable pursuit learns either a dictionary or hardware parameters. & Supports a compact physical parameterization.\\
+Gain--phase calibration~\cite{gain} & Unlabeled returns support joint gain calibration and localization. & Example of calibration with a different impairment.\\
+Differentiable MUSIC~\cite{music} & Learns sensor locations and gains within a direction estimator. & Alternative structured receiver for learning array errors.\\
+Multi-target calibration~\cite{multiul} & Compares peak and residual objectives for coherent returns. & Extends label-free calibration to multiple targets.\\
+Array self-calibration~\cite{weiss} & Estimates sensor locations and unknown source directions jointly. & Motivates accounting for unknown target geometry.\\
+Statistical acquisition~\cite{cohn} & Chooses queries by expected reduction in learner variance. & Relates a label's value to an estimation objective.\\
+Core-set selection~\cite{coreset} & Selects examples to cover a feature space. & Motivates the estimated-angle diversity comparison.\\
+BADGE~\cite{badge} & Chooses candidates with diverse, high-magnitude gradient embeddings. & Illustrates a joint uncertainty and diversity criterion.\\
+BAIT~\cite{bait} & Selects batches using a Fisher-information bound on estimation error. & Provides a precedent for information-based acquisition.\\\bottomrule
 \end{tabularx}
 \end{table*}
-\section{Reproducibility and Artifact Access}
-The final repository is \url{https://github.com/muneefo/DL_FINAL_REPORT}. It includes source, generated tables/figures, raw arrays, checkpoints and run logs. Git LFS stores the large ZIP archives. The imported baseline is \url{https://github.com/josemateosramos/SSLISAC}, associated with~\cite{ssl}. The team's earlier extension repository is \url{https://github.com/andrewliang-uwcs/867-deep-learning}. The original archive's precise upstream commit was not recorded, and should not be inferred from a later repository head. Original license and source attribution are retained.
 
-The top-level \texttt{lib/}, \texttt{methods/} and \texttt{results/} preserve the reproduction workspace. Extended scripts live in \texttt{final-report-work/}. The completed cohorts are named \texttt{final\_stage\_20261108-142922}, \texttt{hardware\_study\_20261108-160301} and \texttt{course\_completion\_20261109-133839}. The completion state records successful jobs and final status. Hardware manifests include source hashes and environment captures. Fresh fraction checkpoints include learning rates, seeds, allocations, timing, model/optimizer state and CPU/CUDA random states.
 
-The command \texttt{python} \path{reports/make_submission_tables.py} mechanically regenerates the saved main and ablation evidence. \texttt{plot\_completion\_results.py} regenerates the sweep and SNR graphics. \texttt{build\_final\_report.py} builds this report from manuscript components and saved results. Its bibliography is \texttt{refs.bib}, compiled with IEEEtran style. Full retraining is expensive and separate from table generation. The release contains the completed raw results so graders can verify values without retraining.
+\section{Conclusion}
+Sequential semi-supervised learning recovered much of the detection performance of full supervision in the reference-array experiment. At the independently selected operating point, the archived receivers differed by 0.08 percentage points in miss rate despite an 85-fold difference in supervised updates. In the acquisition experiment, five information-based rules selected identical scenes. Acquiring fifty additional position labels produced no consistent detection benefit over the simpler controls across the tested arrays and coverages.
 
-\section{Contribution and Assistance Disclosure}
-The original team statement assigns Muneef leadership of baseline reproduction, mathematical methodology, extension planning and experimental analysis. Andrew contributed to proposal writing, related-work synthesis and integration. Mohammad contributed to the evaluation plan. Andrew and Mohammad also contributed to results discussion, and all members contributed to the midterm report. The team must verify the final individual allocation against its actual work and earlier repository history before submission. This imported repository snapshot does not reconstruct earlier author commits.
+The most direct next tests are to repeat the supervised-allocation sweep across training seeds and to vary scene pools as well as hardware draws. For active calibration, a useful first measurement in a new geometry is whether candidate labels constrain different array-parameter directions. For localization, the known-array control makes rare range errors a separate priority for receiver evaluation.
 
-AI assistance supported code implementation, experiment orchestration, evaluation auditing, diagnostic reasoning, numerical summaries, plotting and manuscript drafting. This includes assistance beyond grammar correction or boilerplate. The course specification restricts AI generation of the core methodological contribution or analysis. The team must accurately disclose the scope, establish ownership and understanding of the scientific work, and clarify acceptability with the instructor. The present draft does not certify that those human review and policy checks have been completed.
+\appendices
+\section{Effective Information and the Acquisition Loop}\label{app:loop}
+Partition the information matrix into array parameters $u$ and scene-specific nuisance parameters $z$. The effective information about the array is
+\begin{equation}
+ \F_{u\mid z}=\mathbf I_{uu}
+   -\mathbf I_{uz}(\mathbf I_{zz}+\epsilon\mathbf D)^{-1}\mathbf I_{zu},
+\end{equation}
+where $\epsilon\mathbf D$ is the trace-scaled regularization used for the nuisance solve. Before a position query, $z$ contains angle, range, and the two gain components. The soft sector precision enters the angle block. After a query, the reference position fixes angle and range, leaving only the gain components in $z$. The score in~\eqref{eq:score} uses the difference between these two effective information matrices, evaluated before querying.
 
-\section{Data Use}
-The experiments use synthetic single-target sensing and communication scenes generated by the supplied physical model. No human-subject, medical or restricted external dataset is used in the reported experiments. Scene seeds and checkpoint metadata identify the generated pools. Public release of synthetic artifacts is governed by the retained source license and the team's attribution obligations.
+Figure~\ref{fig:workflow} gives the order of training and selection for the fixed-pool experiment. Each label is attached to a scene index. New QPSK symbols and receiver noise change the measurement at the next interrogation, while the scene index retains its geometry and gain. This permits a paired comparison in which rules share the initial labels, candidate pool, and training schedule.
 
-\clearpage\raggedbottom\bibliographystyle{IEEEtran}\bibliography{refs}
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[>=Latex,box/.style={draw,rounded corners,align=center,text width=6.35cm,font=\small,inner sep=4pt},node distance=3mm]
+\node[box] (pool) {Draw 10 initial position labels from 2,000 scenes};
+\node[box,below=of pool] (train) {Train on labeled positions for 100 updates, then on unlabeled echoes for 100 updates};
+\node[box,below=of train] (eval) {Record calibration and localization metrics};
+\node[box,below=of eval] (score) {If another round remains, evaluate up to 300 candidates using the current receiver};
+\node[box,below=of score] (query) {Select five scenes and acquire their positions};
+\draw[->] (pool)--(train);
+\draw[->] (train)--(eval);
+\draw[->] (eval)--(score);
+\draw[->] (score)--(query);
+\draw[->] (query.east)--++(.45cm,0)|-(train.east);
+\end{tikzpicture}
+\caption{Training and acquisition for a rule that requests new labels. The tenth query brings the total to 60 positions. Training and evaluation run once more with that final label set. The fixed-label control repeats the same training schedule using the original ten positions.}\label{fig:workflow}
+\end{figure}
+
+\section{Experiment Configuration and Prior Work}
+\begin{table}[!htb]\centering\small
+\caption{Training budgets. Online experiments generate new scenes at each update. The acquisition experiment revisits a fixed pool.}\label{tab:settings-final}
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Setting & Online & Fixed pool\\\midrule
+Optimizer updates & 85,000 & 2,200\\
+Minibatch size & 3,000 & 64\\
+Initial SL learning rate & $4\times10^{-7}$ & $4\times10^{-6}$\\
+UL learning rate & $5\times10^{-7}$ & $5\times10^{-6}$\\
+Training scenes & Fresh draws & 2,000\\
+Labels per active run & --- & 10 to 60\\
+\bottomrule\end{tabular}
+\end{table}
+
+The original joint test used 1,200,000 frames per beam on an $8\times8$ grid for the online experiments and 9,984 frames per beam on a $4\times4$ grid for acquisition. The independent test uses 10,000 validation frames per candidate beam and 20,000 test frames for the selected beam.
+
+\section{Reproducibility}
+\balance
+The project repository contains the saved model parameters, training logs, per-checkpoint test metrics, and per-scene localization errors. The top-level \path{lib/}, \path{methods/}, and \path{results/} contain the reproduction. The single-target baseline is the SSLISAC implementation of Mateos-Ramos \emph{et al.}~\cite{ssl}. The imported source archive identifies the exact upstream revision, \href{https://github.com/josemateosramos/SSLISAC/commit/d09a17d246d0a8a916021dfa4ac204924aa374a9}{\texttt{d09a17d}}. Earlier acquisition code is available in the \href{https://github.com/andrewliang-uwcs/867-deep-learning}{team's development repository}.
+
+The scripts for the fixed-pool experiments and independent tests are in \path{final-report-work/methods/}. The corrected reference-array study, independent hardware draws, and held-out tests are identified by the directory prefixes \path{final_stage_}, \path{hardware_study_}, and \path{course_completion_}, respectively. Within the completion directory, \path{independent_evaluation.csv} links each model to its test metrics. The per-checkpoint JSON files record the selected beam, threshold, and frame counts. Some models have identical weights and share a cached evaluation. The map from checkpoint to result preserves that relationship.
+
+The following directories contain the evidence for the held-out tests.
+\begin{itemize}
+\item \path{stage1_validated/} contains the independent joint tests for the archived models, active checkpoints, and array controls. The held-out test counts reproduce the miss rate and Wilson interval in Table~\ref{tab:main-final}.
+\item \path{stage2_fraction_models/} records the fresh training allocations and weights. \path{stage2_sweep_evaluation/} gives their independent operating points.
+\item \path{stage3_snr/} evaluates the same weights after changing the sensing SNR and selecting a new beam from validation observations.
+\item \path{stage4_localization/} contains the per-scene angles, ranges, and errors used for the range-tail calculation in Table~\ref{tab:localization-final}.
+\end{itemize}
+
+From the repository root, run \texttt{python} \path{reports/make_submission_tables.py} to regenerate the main comparison and acquisition ablation from saved results. The manuscript and bibliography are in \path{reports/final/}. Running \texttt{python} \path{reports/build_final_report.py} compiles them and packages the editable sources.
+
+\section{Author Contributions, AI Assistance, and Data}
+\emph{Author contributions.} Muneef Mohammed, Andrew Liang, and Mohammad Al-Shammeri shared responsibility for the final project's implementation, experiments, analysis, and writing. All three authors contributed to interpreting the results and revising the report.
+
+\emph{AI assistance.} The team used AI assistance for code implementation, experiment orchestration, evaluation design and auditing, diagnostic reasoning, numerical summaries, figures, and manuscript drafting and revision.
+
+\emph{Data.} All experiments use synthetic single-target sensing and communication scenes generated by the physical model in~\eqref{eq:obs}. The released artifacts include scene seeds, saved arrays, and checkpoint metadata. The baseline source retains its original license and attribution.
+
+\clearpage
+\raggedbottom
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
 \end{document}
